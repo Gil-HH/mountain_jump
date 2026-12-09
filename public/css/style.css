@@ -395,18 +395,10 @@ h3 {
   background: rgba(60, 40, 20, 0.05);
 }
 
-.help-list canvas,
-.help-mark {
+.help-list canvas {
   width: 48px;
   height: 40px;
   flex: none;
-}
-
-.help-mark {
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  color: var(--red-dark);
 }
 
 .help-list p {

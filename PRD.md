@@ -68,7 +68,7 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
   - mute.
 
 ### 3.1a Instructions screen
-- Title **"איך משחקים?"**, then one full Hebrew sentence per instruction, each next to an icon drawn from the game sprites: steering (finger drag / arrow keys), rock, cracked rock, husky, tiramisu, wrap-around, and how the score works.
+- Title **"איך משחקים?"**, then one full Hebrew sentence per instruction, each next to an icon drawn from the game sprites: steering (finger drag / arrow keys), rock, cracked rock, husky and tiramisu.
 - A **"חזרה"** button back to the start screen.
 
 ### 3.2 Nickname screen

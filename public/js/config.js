@@ -36,6 +36,7 @@ export const PLATFORM = {
   h: 24,
   huskyTop: 20,          // a husky lies on its rock: landing line is this far above the rock top
   summitW: 170,
+  villageW: 170,
 };
 
 export const TIRAMISU = { w: 40, h: 36, bob: 4 };
@@ -59,6 +60,8 @@ export const DIFFICULTY = {
 
 // Scenery zones (meters). The background blends between neighbouring zones.
 export const SUMMIT_METERS = 1000;
+// Landmark ledge on the way up: a mosque with a village sign (before the summit).
+export const VILLAGE_METERS = 800;
 export const ZONES = [
   { id: 'valley', from: 0,    sky: ['#7ec8f2', '#dff3ff'] },
   { id: 'oak',    from: 250,  sky: ['#69aee6', '#ffe7b0'] },

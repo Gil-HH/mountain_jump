@@ -1,3 +1,5 @@
+import { STR } from './strings.js';
+
 // Sprites: every game graphic is drawn in code once, then cached on an offscreen canvas
 // at the exact device-pixel scale. Each frame only calls drawImage (fast on mobile).
 //
@@ -17,6 +19,9 @@ export const SPRITE_FILES = {
   husky_sleep: null,       // 76 × 48 (drawn on top of a rock)
   husky_awake: null,       // 76 × 48
   tiramisu: null,          // 40 × 36
+  mosque: null,            // 120 × 116 (landmark at 800 m)
+  village_sign: null,      // 56 × 48 (its text comes from strings.js: STR.signMosque)
+  deli: null,              // 100 × 88 (summit; its sign text: STR.signDeli)
 };
 
 // ── helpers ────────────────────────────────────────────────────────────────────────
@@ -573,6 +578,247 @@ function drawStars(ctx) {
   }
 }
 
+// ── landmarks ──────────────────────────────────────────────────────────────────────
+// Sign text is pure Hebrew from strings.js, drawn right-to-left once into the sprite cache
+// (never per frame). main.js rebuilds the cache when the Rubik font has loaded.
+function drawSignText(ctx, text, cx, cy, maxW, size, color) {
+  ctx.save();
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  const font = (px) => `700 ${px}px Rubik, "Segoe UI", Arial, sans-serif`;
+  let px = size;
+  ctx.font = font(px);
+  const w = ctx.measureText(text).width;
+  if (w > maxW) {
+    px = (px * maxW) / w;
+    ctx.font = font(px);
+  }
+  ctx.fillText(text, cx, cy + px * 0.06);
+  ctx.restore();
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function archPath(ctx, cx, top, w, bottom) {
+  const r = w / 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - r, bottom);
+  ctx.lineTo(cx - r, top + r);
+  ctx.arc(cx, top + r, r, Math.PI, 0);
+  ctx.lineTo(cx + r, bottom);
+  ctx.closePath();
+}
+
+function crescent(ctx, cx, cy, r, color) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, Math.PI * 0.25, Math.PI * 1.75, false);
+  ctx.arc(cx + r * 0.45, cy, r * 0.8, Math.PI * 1.6, Math.PI * 0.4, true);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function drawMosque(ctx) {
+  const wall = '#f4ecdc', edge = '#b9a98c', green = '#2f9e6e', gold = '#d9ad2b';
+  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = edge;
+
+  // minaret (behind the hall's right edge)
+  ctx.fillStyle = wall;
+  ctx.fillRect(97, 30, 10, 84);
+  ctx.strokeRect(97, 30, 10, 84);
+  ctx.fillRect(93, 100, 18, 14);
+  ctx.strokeRect(93, 100, 18, 14);
+  ctx.fillStyle = '#e6dac3';
+  ctx.fillRect(92, 46, 20, 6);
+  ctx.strokeRect(92, 46, 20, 6);
+  ctx.fillStyle = green;
+  ctx.fillRect(92, 52, 20, 2);
+  ctx.fillStyle = wall;
+  ctx.fillRect(98.5, 24, 7, 22);
+  ctx.strokeRect(98.5, 24, 7, 22);
+  ctx.beginPath();
+  ctx.moveTo(97, 24.5);
+  ctx.lineTo(102, 9);
+  ctx.lineTo(107, 24.5);
+  ctx.closePath();
+  ctx.fillStyle = green;
+  ctx.fill();
+  ctx.fillStyle = gold;
+  ctx.fillRect(101.4, 5, 1.2, 5);
+  crescent(ctx, 102, 3.4, 2.6, gold);
+  for (const y of [64, 82]) {
+    archPath(ctx, 102, y, 4, y + 8);
+    ctx.fillStyle = '#3c6e8f';
+    ctx.fill();
+  }
+
+  // dome
+  ctx.fillStyle = '#efe4cf';
+  ctx.fillRect(27, 50, 38, 12);
+  ctx.strokeRect(27, 50, 38, 12);
+  ctx.beginPath();
+  ctx.ellipse(46, 51, 22, 27, 0, Math.PI, Math.PI * 2);
+  ctx.closePath();
+  ctx.fillStyle = green;
+  ctx.fill();
+  ctx.strokeStyle = '#1f6e4b';
+  ctx.stroke();
+  fillEllipse(ctx, 'rgba(255,255,255,0.28)', 38, 36, 5, 10, -0.3);
+  ctx.fillStyle = gold;
+  ctx.fillRect(45.4, 17, 1.2, 8);
+  crescent(ctx, 46, 14, 3.4, gold);
+
+  // prayer hall
+  ctx.strokeStyle = edge;
+  ctx.fillStyle = wall;
+  ctx.fillRect(6, 64, 80, 50);
+  ctx.strokeRect(6, 64, 80, 50);
+  ctx.strokeStyle = '#e4d8c1';
+  ctx.lineWidth = 1;
+  for (let y = 72; y < 114; y += 8) {
+    ctx.beginPath();
+    ctx.moveTo(7, y);
+    ctx.lineTo(85, y);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#e6dac3';
+  ctx.fillRect(4, 60, 84, 5);
+  ctx.fillStyle = green;
+  ctx.fillRect(4, 65, 84, 2);
+  // arched windows and door
+  for (const x of [19, 73]) {
+    archPath(ctx, x, 75, 10, 93);
+    ctx.fillStyle = '#3c6e8f';
+    ctx.fill();
+    ctx.strokeStyle = '#c9b48f';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+  archPath(ctx, 46, 84, 18, 114);
+  ctx.fillStyle = '#6b4330';
+  ctx.fill();
+  ctx.strokeStyle = '#c9b48f';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(46, 90);
+  ctx.lineTo(46, 114);
+  ctx.stroke();
+}
+
+function drawVillageSign(ctx) {
+  ctx.fillStyle = '#7a5a3c';
+  ctx.fillRect(9, 24, 3.5, 24);
+  ctx.fillRect(43.5, 24, 3.5, 24);
+  roundRectPath(ctx, 1.5, 3, 53, 25, 4);
+  ctx.fillStyle = '#1f7a4d';
+  ctx.fill();
+  ctx.strokeStyle = '#145336';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  roundRectPath(ctx, 4, 5.5, 48, 20, 2.5);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+  drawSignText(ctx, STR.signMosque, 28, 15.5, 42, 14, '#ffffff');
+}
+
+function drawDeli(ctx) {
+  const edge = '#b98f5a';
+  // walls + roof
+  ctx.fillStyle = '#f7dcb0';
+  ctx.fillRect(4, 22, 92, 64);
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 1.3;
+  ctx.strokeRect(4, 22, 92, 64);
+  ctx.fillStyle = '#c97b4a';
+  ctx.fillRect(1, 17, 98, 6);
+  // shop sign
+  roundRectPath(ctx, 13, 25.5, 74, 18, 3);
+  ctx.fillStyle = '#e8364b';
+  ctx.fill();
+  ctx.strokeStyle = '#9b1430';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  roundRectPath(ctx, 15.5, 27.5, 69, 14, 2);
+  ctx.strokeStyle = '#ffd7dc';
+  ctx.lineWidth = 0.9;
+  ctx.stroke();
+  drawSignText(ctx, STR.signDeli, 50, 34.6, 60, 13.5, '#ffffff');
+  // striped awning with scalloped edge
+  const ax = 7, aw = 86, stripes = 8, sw = aw / stripes;
+  for (let i = 0; i < stripes; i++) {
+    ctx.fillStyle = i % 2 ? '#ffffff' : '#e8364b';
+    ctx.beginPath();
+    ctx.moveTo(ax + i * sw + 2, 46);
+    ctx.lineTo(ax + (i + 1) * sw + 2, 46);
+    ctx.lineTo(ax + (i + 1) * sw, 54);
+    ctx.arc(ax + i * sw + sw / 2, 54, sw / 2, 0, Math.PI);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // shop window with deli goods
+  ctx.fillStyle = '#cfeaf5';
+  ctx.fillRect(11, 60, 46, 22);
+  ctx.strokeStyle = '#8a6a46';
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(11, 60, 46, 22);
+  ctx.fillStyle = '#a07a52';
+  ctx.fillRect(12, 72, 44, 1.6);
+  ctx.fillRect(12, 80, 44, 1.6);
+  // top shelf: salami rings, cheese wedge, jar
+  for (const x of [17, 23]) { fillEllipse(ctx, '#b3343a', x, 68.5, 3, 3); fillEllipse(ctx, '#e88a8f', x, 68.5, 1.3, 1.3); }
+  ctx.fillStyle = '#ffd54f';
+  ctx.beginPath();
+  ctx.moveTo(30, 71.5);
+  ctx.lineTo(40, 71.5);
+  ctx.lineTo(40, 65);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#7cb342';
+  ctx.fillRect(45, 64, 6, 7.5);
+  ctx.fillStyle = '#e8364b';
+  ctx.fillRect(45, 63, 6, 2);
+  // bottom shelf: bottles and a little strawberry
+  for (const [x, c] of [[16, '#3f7f4f'], [21, '#8d3b2e'], [26, '#3f7f4f']]) {
+    ctx.fillStyle = c;
+    ctx.fillRect(x - 1.8, 74.5, 3.6, 5.5);
+    ctx.fillRect(x - 0.8, 73, 1.6, 2);
+  }
+  fillEllipse(ctx, '#ef3a4e', 38, 77.5, 3, 3.2);
+  fillEllipse(ctx, '#4caf50', 38, 74.6, 2, 0.9);
+  fillEllipse(ctx, '#f3c27a', 48, 78, 5, 2.4);
+  // door
+  ctx.fillStyle = '#7a4a2e';
+  ctx.fillRect(64, 58, 22, 28);
+  ctx.strokeStyle = '#5a3520';
+  ctx.strokeRect(64, 58, 22, 28);
+  ctx.fillStyle = '#cfeaf5';
+  ctx.fillRect(67, 61, 16, 10);
+  fillEllipse(ctx, '#ffd54f', 82, 74, 1.3, 1.3);
+  // potted plant
+  ctx.fillStyle = '#c0703f';
+  ctx.fillRect(89, 78, 8, 8);
+  fillEllipse(ctx, '#5f9a45', 93, 75, 5, 4.5);
+}
+
 // ── registry ───────────────────────────────────────────────────────────────────────
 export const SPRITES = {
   strawberry: { w: 44, h: 52, draw: (c) => drawStrawberry(c, false) },
@@ -601,6 +847,9 @@ export const SPRITES = {
   moon: { w: 48, h: 48, draw: drawMoon },
   hills: { w: 360, h: 200, draw: drawHills },
   stars: { w: 360, h: 360, draw: drawStars },
+  mosque: { w: 120, h: 116, draw: drawMosque },
+  village_sign: { w: 56, h: 48, draw: drawVillageSign },
+  deli: { w: 100, h: 88, draw: drawDeli },
 };
 
 const DEFAULT_PAD = 3;

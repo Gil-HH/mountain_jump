@@ -63,6 +63,10 @@ export const STR = {
   you: 'את/ה',
   back: 'חזרה',
 
+  // Signs drawn on the mountain (pure Hebrew: rendered into canvas sprites).
+  signMosque: 'כאוכאו',
+  signDeli: 'טוטסי',
+
   summitTitle: 'הגעת לפסגת הר שכניה!',
   summitSub: 'ממשיכים לטפס אל העננים…',
 

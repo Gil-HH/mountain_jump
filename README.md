@@ -25,7 +25,7 @@ The whole game UI is in Hebrew (RTL). It runs on desktop and is tuned for iPhone
 | Sleeping husky | Landing on it ends the game |
 | Tiramisu | Touch it for a huge boost upward |
 
-The screen wraps left/right. Your score is the highest point you reached, in meters. Passing 1,000 m shows the "summit of Mount Shechania" banner, and the climb continues above the clouds into the night sky. The game gets harder as you climb: wider gaps, more cracked rocks and huskies, fewer tiramisus.
+The screen wraps left/right. Your score is the highest point you reached, in meters. At 800 m you pass a ledge with a mosque and the village sign "כאוכאו". At 1,000 m you reach the summit, with the summit flag and the "טוטסי" deli, and a "summit of Mount Shechania" banner. Then the climb continues above the clouds into the night sky. The game gets harder as you climb: wider gaps, more cracked rocks and huskies, fewer tiramisus.
 
 ## Run locally
 
@@ -127,6 +127,11 @@ export const SPRITE_FILES = {
 | `rock_cracked` | 76 × 24 | it's split in half when it breaks |
 | `husky_sleep`, `husky_awake` | 76 × 48 | drawn on top of a rock |
 | `tiramisu` | 40 × 36 | |
+| `mosque` | 120 × 116 | landmark at 800 m |
+| `village_sign` | 56 × 48 | the "כאוכאו" sign next to the mosque |
+| `deli` | 100 × 88 | the "טוטסי" deli at the summit (includes its shop sign) |
+
+The sign words come from `public/js/strings.js` (`signMosque`, `signDeli`), so you can change them there without new images. If you replace `village_sign` or `deli` with an image, the image's own text is shown instead.
 
 Provide images at about 4× these sizes for crisp results on high-DPI phones. Each image is scaled to fit its box, keeping its aspect ratio, centered and bottom-aligned. A missing file falls back to the built-in drawing.
 

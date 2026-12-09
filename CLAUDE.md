@@ -17,7 +17,7 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 - Nicknames can be Hebrew or English: use `dir="auto"` on the nickname input and wrap every displayed nickname in `<bdi dir="auto">`. Insert nicknames and other user data with `textContent`, never `innerHTML`.
 - Wrap numbers and scores in `<bdi>`, and use `font-variant-numeric: tabular-nums`.
 - Use logical CSS properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`), never `left`/`right` for text layout.
-- Draw text with HTML, not on the canvas (canvas text doesn't handle RTL well).
+- Draw text with HTML, not on the canvas (canvas text doesn't handle mixed-direction text well). The one exception is the signs on the mountain (`village_sign`, `deli` in `sprites.js`). They are short, pure-Hebrew words from `strings.js`, drawn once into the sprite cache with `ctx.direction = 'rtl'` (never per frame). `main.js` rebuilds the cache when Rubik has loaded. Don't put Latin letters, digits or symbols in sign text.
 - Font: Rubik from Google Fonts with `display=swap`, falling back to `system-ui, "Segoe UI", Arial, sans-serif`.
 
 ## Mobile requirements (apply to every change)

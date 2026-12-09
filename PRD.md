@@ -140,11 +140,14 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 | 0–250 m | Valley | Green fields, olive trees, morning sky |
 | 250–700 m | Oak forest | Oaks and stone terraces, warm afternoon light |
 | 700–1000 m | Rocky slope | Bare rock, sunset sky |
-| 1000 m | **Summit** | One-time banner "הגעת לפסגת הר שכניה!" |
+| 800 m | **Village ledge** | A wide, safe ledge with a mosque (green dome, minaret) and a green village sign reading "כאוכאו" |
+| 1000 m | **Summit** | A wide summit plateau with the summit flag and a deli with the shop sign "טוטסי"; one-time banner "הגעת לפסגת הר שכניה!" |
 | 1000–2000 m | Clouds | Above the clouds, dusk |
 | 2000 m + | Night | Stars and moon, endless |
 
 Backgrounds blend smoothly between zones and use parallax layers.
+
+The two landmark ledges (800 m and the summit) are ordinary safe stepping stones for the fairness guarantee. Their buildings are drawn behind the rocks. The sign words are pure Hebrew from `strings.js`, pre-rendered right-to-left into the sprite cache.
 
 ### 4.7 Sound
 - Short sound effects synthesized with the Web Audio API (no audio files): bounce, crack, tiramisu boost, husky woof, game over.
@@ -259,7 +262,7 @@ public/
 - [ ] The strawberry auto-bounces; steering works by touch-drag, arrows and A/D; the screen wraps horizontally.
 - [ ] Cracked rocks break after one bounce; a husky ends the game; a tiramisu boosts.
 - [ ] Difficulty visibly increases with height; there is always a reachable path.
-- [ ] Scenery changes with height; the summit banner appears once per run.
+- [ ] Scenery changes with height; the mosque with the "כאוכאו" sign appears at 800 m; the summit has the flag and the "טוטסי" deli; the summit banner appears once per run.
 - [ ] The game runs at the same speed at 60 Hz and 120 Hz.
 - [ ] iPhone Safari and Android Chrome: no zoom, scrolling, pull-to-refresh, text selection or callouts; nothing hidden by the notch or home bar; the keyboard doesn't break the nickname screen; the rotate message shows in landscape.
 - [ ] Switching apps or tabs pauses the game; resuming is clean.

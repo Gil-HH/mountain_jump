@@ -8,6 +8,7 @@ import { Input } from './input.js';
 import { Sfx } from './audio.js';
 import { UI, validateNickname } from './ui.js';
 import { loadSpriteOverrides } from './sprites.js';
+import { STR } from './strings.js';
 
 // ---- local storage (may be unavailable, e.g. some private modes) -------------------
 const store = {
@@ -354,10 +355,18 @@ resize();
 updateOrientation();
 showStart();
 initFirebase();
-loadSpriteOverrides().then((loaded) => {
-  if (!loaded) return;
-  // Custom images were configured: rebuild the sprite cache and the icons.
+function rebuildSprites() {
   renderer.cache = null;
   resize();
   ui.paintIcons();
+}
+loadSpriteOverrides().then((loaded) => {
+  if (loaded) rebuildSprites(); // custom images were configured
 });
+// The mountain signs are drawn with the Rubik font into the sprite cache: redraw them
+// once the font (with its Hebrew glyphs) has loaded.
+if (document.fonts && document.fonts.load) {
+  document.fonts.load('700 16px Rubik', STR.signMosque + STR.signDeli)
+    .then((faces) => { if (faces.length) rebuildSprites(); })
+    .catch(() => {});
+}

@@ -60,7 +60,7 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 **Menus use minimal text:** short labels and icons, no explanatory paragraphs.
 
 ### 3.1 Start screen
-- A strawberry illustration, the game title and a big **"שחק"** (play) button.
+- A strawberry illustration, the game title and a big **"שחק/י"** (play) button.
 - A small help button ("?") in the top corner (right, in RTL) opens the **instructions screen** (§3.1a).
 - A toolbar:
   - a nickname button (pencil icon + current nickname, or "כינוי" before one is chosen);

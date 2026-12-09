@@ -6,7 +6,7 @@ export const STR = {
   title: 'המסע לפסגת הר שכניה',
 
   // start screen
-  play: 'שחק',
+  play: 'שחק/י',
   help: 'הוראות',
   changeNickname: 'שינוי כינוי',
   noNicknameYet: 'כינוי',

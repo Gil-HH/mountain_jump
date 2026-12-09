@@ -43,7 +43,7 @@
 | Hazard | A sleeping husky lying on a rock: landing on it = game over |
 | Collectible | A floating tiramisu: touching it gives a big upward boost |
 
-All art is drawn in code on the canvas (cached as sprites). A sprite layer lets any sprite be replaced later by an image file in `public/assets/` (see README).
+Every sprite has a built-in drawing in code, and any sprite can be replaced by generated art. Originals (flat magenta background) live in `art-src/`. `tools/prepare_sprites.py` turns them into transparent, correctly sized WebP files in `public/assets/`, plus measurements the game uses. Sign text is never part of the art: the game draws it from `strings.js`. All sprites are pre-rendered once into a cache at the screen's pixel density (see README).
 
 ---
 
@@ -227,6 +227,8 @@ If the Firebase config hasn't been filled in, the SDK can't load, or the network
 
 ```
 README.md        how to run, configure, deploy, replace the art
+art-src/         original generated art (not deployed)
+tools/           prepare_sprites.py (asset preparation, not part of the game)
 PRD.md           this document
 CLAUDE.md        standing instructions for future changes
 firebase.json    Hosting (public/) + Firestore rules
@@ -236,7 +238,7 @@ public/
   index.html
   css/style.css
   icons/         favicon, Apple touch icon
-  assets/        optional replacement art (PNG/SVG)
+  assets/        processed sprite images (WebP) + sprite-meta.js (generated)
   js/
     main.js           boot + screen state machine
     config.js         tunable constants (physics, difficulty, zones)

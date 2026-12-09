@@ -1,14 +1,18 @@
 import { STR } from './strings.js';
+import { ASSET_FILES, IMAGE_META } from '../assets/sprite-meta.js';
 
 // Sprites: every game graphic is drawn in code once, then cached on an offscreen canvas
 // at the exact device-pixel scale. Each frame only calls drawImage (fast on mobile).
 //
 // ── Using your own art ──────────────────────────────────────────────────────────────
-// Put a PNG/SVG/WebP with a transparent background in public/assets/ and set its path
-// below (relative to index.html), e.g.  strawberry: 'assets/strawberry.png'.
-// The image is scaled to fit the sprite's box (sizes in SPRITES below, in world units;
-// supply ~4× that many pixels for crisp results), keeping its aspect ratio,
-// centered horizontally and aligned to the bottom. null = use the built-in drawing.
+// Usual way: put generated images (flat magenta background) in art-src/ and run
+// tools/prepare_sprites.py. It writes public/assets/<key>.webp and sprite-meta.js
+// (ASSET_FILES + IMAGE_META), which this module picks up automatically.
+// Manual way: put a transparent PNG/SVG/WebP in public/assets/ and set its path below
+// (relative to index.html); a path here wins over ASSET_FILES.
+// Images are scaled to fit the sprite's box (sizes in SPRITES below, in world units),
+// keeping their aspect ratio, centered and bottom-aligned. null = generated asset or,
+// if there is none, the built-in drawing. Sign text is always drawn in code (STR).
 export const SPRITE_FILES = {
   strawberry: null,        // 44 × 52
   strawberry_hurt: null,   // 44 × 52
@@ -854,12 +858,21 @@ export const SPRITES = {
 
 const DEFAULT_PAD = 3;
 const overrideImages = {};
+const SIGN_TEXT = { village_sign: STR.signMosque, deli: STR.signDeli };
+
+// Where the cracked rock splits when it breaks (fraction of its width): along the
+// drawn crack of a generated image, or the crack of the built-in drawing.
+export function crackSplit() {
+  const m = overrideImages.rock_cracked && IMAGE_META.rock_cracked;
+  return m && m.split ? m.split : 36 / 76;
+}
 
 // Loads any images listed in SPRITE_FILES (missing files fall back to the drawings).
 // Resolves to the number of images loaded.
 export async function loadSpriteOverrides() {
   const jobs = [];
-  for (const [key, src] of Object.entries(SPRITE_FILES)) {
+  for (const key of Object.keys(SPRITES)) {
+    const src = SPRITE_FILES[key] || ASSET_FILES[key];
     if (!src) continue;
     const img = new Image();
     img.src = src;
@@ -878,7 +891,15 @@ export function paintSprite(ctx, key) {
   if (img) {
     const k = Math.min(s.w / img.naturalWidth, s.h / img.naturalHeight);
     const w = img.naturalWidth * k, h = img.naturalHeight * k;
-    ctx.drawImage(img, (s.w - w) / 2, s.h - h, w, h);
+    const x = (s.w - w) / 2, y = s.h - h;
+    ctx.drawImage(img, x, y, w, h);
+    // Generated sign images have a blank board: write the Hebrew name on it.
+    const board = SIGN_TEXT[key] && IMAGE_META[key] && IMAGE_META[key].board;
+    if (board) {
+      const [x0, y0, x1, y1] = board;
+      drawSignText(ctx, SIGN_TEXT[key], x + ((x0 + x1) / 2) * w, y + ((y0 + y1) / 2) * h,
+        (x1 - x0) * w * 0.84, (y1 - y0) * h * 0.66, '#ffffff');
+    }
   } else {
     ctx.save();
     s.draw(ctx);

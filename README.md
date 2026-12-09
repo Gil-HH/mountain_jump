@@ -111,29 +111,42 @@ After deploying, open the Hosting URL on an iPhone (Safari) and an Android phone
 
 ## Use your own art
 
-All graphics are drawn in code, so there are no image files to load. To replace any sprite with your own image, put a transparent PNG/SVG/WebP in `public/assets/` and set its path in `SPRITE_FILES` at the top of [`public/js/sprites.js`](public/js/sprites.js):
+Every sprite has a built-in drawing in code. You can replace any of them with generated images (for example from Nano Banana):
 
-```js
-export const SPRITE_FILES = {
-  strawberry: 'assets/strawberry.png',
-  // …
-};
-```
+1. Generate each image as **one object on a flat magenta `#FF00FF` background**. Don't ask for a transparent background: image generators usually fake it with a checkerboard. Leave sign boards **blank**: the Hebrew sign text is always drawn by the game.
+2. Save the originals (WebP, PNG or JPG) in `art-src/`, named by key: `art-src/strawberry.webp`, `art-src/rock0.webp`, …
+3. Run the preparation tool (needs Python 3 with Pillow and numpy: `pip install pillow numpy`):
 
-| Key | Size (world units) | Notes |
+   ```bash
+   python3 tools/prepare_sprites.py
+   ```
+
+   For each image it:
+   - removes the magenta and the pink fringe lossy WebP leaves around edges;
+   - trims the empty space and scales the image to 4× its sprite box;
+   - writes `public/assets/<key>.webp`.
+
+   It also writes `public/assets/sprite-meta.js`, which tells the game which images exist and holds measurements taken from them:
+   - where the blank sign boards are;
+   - where the cracked rock's crack runs, so it breaks along it;
+   - how high the husky's back is.
+
+   Finally, it adds preload links to `index.html` and rebuilds the home-screen icon from the strawberry. Warnings tell you when an image should be regenerated (for example, a rock with the wrong proportions).
+
+| Key | Box (world units) | Notes |
 |---|---|---|
 | `strawberry`, `strawberry_hurt` | 44 × 52 | `hurt` is shown after landing on the husky |
-| `rock0`, `rock1`, `rock2` | 76 × 24 | the top edge is the landing surface |
-| `rock_cracked` | 76 × 24 | it's split in half when it breaks |
-| `husky_sleep`, `husky_awake` | 76 × 48 | drawn on top of a rock |
-| `tiramisu` | 40 × 36 | |
-| `mosque` | 120 × 116 | landmark at 800 m |
-| `village_sign` | 56 × 48 | the "כאוכאו" sign next to the mosque |
-| `deli` | 100 × 88 | the "טוטסי" deli at the summit (includes its shop sign) |
+| `rock0`, `rock1`, `rock2` | 76 × 24 | about 3:1; the top edge is the landing surface, so nothing may stick up above it |
+| `rock_cracked` | 76 × 24 | one crack from top to bottom near the middle: it breaks there |
+| `husky_sleep`, `husky_awake` | 76 × 48 | lying flat, about 1.6:1, no rock under it (the game draws the rock) |
+| `tiramisu` | 40 × 36 | no glow (the game adds it) |
+| `mosque` | 120 × 116 | landmark at 800 m, no sign |
+| `village_sign` | 56 × 48 | blank green board; the game writes "כאוכאו" on it |
+| `deli` | 100 × 88 | blank red sign board; the game writes "טוטסי" on it |
 
-The sign words come from `public/js/strings.js` (`signMosque`, `signDeli`), so you can change them there without new images. If you replace `village_sign` or `deli` with an image, the image's own text is shown instead.
+Any key without an image keeps its built-in drawing; delete an image from `art-src/` and re-run the tool to go back. The sign words live in `public/js/strings.js` (`signMosque`, `signDeli`).
 
-Provide images at about 4× these sizes for crisp results on high-DPI phones. Each image is scaled to fit its box, keeping its aspect ratio, centered and bottom-aligned. A missing file falls back to the built-in drawing.
+To hand-place a ready transparent image instead, set its path in `SPRITE_FILES` at the top of [`public/js/sprites.js`](public/js/sprites.js); a path there wins over the generated ones.
 
 ## Project structure
 
@@ -142,13 +155,15 @@ README.md          this file
 PRD.md             product requirements (the plan)
 CLAUDE.md          standing instructions (incl. mobile requirements)
 firebase.json      Hosting (public/) + Firestore rules + emulator ports
+art-src/           original generated art (magenta background), not deployed
+tools/             prepare_sprites.py: turns art-src/ into public/assets/
 .firebaserc        default Firebase project
 firestore.rules    security rules
 public/
   index.html       all screens (DOM overlays over one canvas), lang="he" dir="rtl"
   css/style.css    layout: 100dvh, safe areas, RTL, no scroll/zoom/selection
   icons/           favicon + Apple touch icon
-  assets/          optional replacement art
+  assets/          processed sprite images + sprite-meta.js (generated)
   js/
     main.js            boot, screen state machine, mobile event guards
     config.js          all tunable numbers (physics, difficulty, zones)

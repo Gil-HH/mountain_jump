@@ -47,7 +47,7 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 | `loop.js` | Fixed-timestep `requestAnimationFrame` loop with pause/resume |
 | `world.js` | **No DOM.** Seeded generator, pools, difficulty, collisions, camera, score |
 | `player.js` | **No DOM.** Strawberry physics, steering, wrap-around |
-| `sprites.js` | Procedural sprites + `SPRITE_FILES` image overrides → offscreen canvas cache |
+| `sprites.js` | Procedural sprites + image overrides (`ASSET_FILES` from `assets/sprite-meta.js`, or manual `SPRITE_FILES`) → offscreen canvas cache |
 | `renderer.js` | Canvas sizing/DPR, background zones, parallax, drawing entities |
 | `input.js` | Pointer drag + keyboard (`event.code`, so it works with the Hebrew layout) |
 | `audio.js` | Web Audio synthesized SFX, mute (persisted), iOS unlock on first gesture |
@@ -56,6 +56,15 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 | `firebase-config.js` | The Firebase web config (public by design; not a secret) |
 
 `world.js` and `player.js` must stay DOM-free so they can be tested in Node.
+
+## Art pipeline
+
+- Original generated art lives in `art-src/<key>.(webp|png|jpg)`: one object on flat magenta `#FF00FF`, with blank sign boards.
+- `python3 tools/prepare_sprites.py` (Pillow + numpy) writes `public/assets/<key>.webp` and the generated `public/assets/sprite-meta.js` (`ASSET_FILES`, `IMAGE_META`: sign-board rectangles, crack split, husky back height). It also writes the preload links between the `sprite-preload` markers in `index.html`, and `icons/apple-touch-icon.png`. Never hand-edit those generated outputs: re-run the tool.
+- The sprite keys and boxes in `tools/prepare_sprites.py` must match `SPRITES` in `sprites.js`.
+- Sign text is never baked into images: `paintSprite()` draws `STR.signMosque` / `STR.signDeli` on the measured board.
+- If the husky's measured back height (printed by the tool) differs from `PLATFORM.huskyTop` by more than ~6 units, update `PLATFORM.huskyTop` so landing on the husky matches what players see.
+- `tools/` and `art-src/` are not part of the game: the game itself still has no build step.
 
 ## Firestore data contract
 

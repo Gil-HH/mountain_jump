@@ -3,7 +3,7 @@
 // no per-frame gradients or allocations: sprites and sky layers are pre-rendered.
 
 import { WORLD_W, UNITS_PER_METER, ZONES, ZONE_BLEND_METERS, MAX_DPR, PLATFORM, TIRAMISU, PLAYER, POOLS } from './config.js';
-import { buildSpriteCache, drawSprite } from './sprites.js';
+import { buildSpriteCache, drawSprite, crackSplit } from './sprites.js';
 import { ROCK, CRACKED, HUSKY, GROUND, SUMMIT, VILLAGE, PARTICLE_DEBRIS } from './world.js';
 
 const DECOR_PARALLAX = 0.45;
@@ -270,7 +270,7 @@ export class Renderer {
     const t = p.breakT;
     const fall = 300 * t * t;
     const k = this.ppu;
-    const half = 36;
+    const half = p.w * crackSplit(); // break along the drawn crack
     ctx.globalAlpha = Math.max(0, 1 - t / 0.9);
     for (let side = 0; side < 2; side++) {
       const dir = side === 0 ? -1 : 1;

@@ -57,35 +57,45 @@ Start ──► (no nickname yet) ──► Nickname ──► Game ⇄ Pause
 
 All screens are DOM overlays on top of a single full-screen `<canvas>`. All text is Hebrew and lives in `public/js/strings.js`.
 
+**Menus use minimal text:** short labels and icons, no explanatory paragraphs.
+
 ### 3.1 Start screen
-- Game title and a strawberry illustration.
-- Instructions: auto-bounce; steer by dragging a finger (or with the arrow keys / A-D); wrap-around edges; what each item does (rock, cracked rock, husky, tiramisu), with small icons drawn from the game sprites.
-- Buttons: **"התחל לשחק"** (play), **"שנה כינוי"** (change nickname, shows the current one), **"טבלת השיאים"** (leaderboard), mute toggle.
+- A strawberry illustration and the game title.
+- A big **"שחק"** (play) button.
+- A row of four icons drawn from the game sprites, each with a one-word caption: rock **"קופצים"**, cracked rock **"נשבר"**, husky **"לא לנחות"**, tiramisu **"הזנקה"**.
+- A toolbar:
+  - a nickname button (pencil icon + current nickname, or "כינוי" before one is chosen);
+  - a trophy button (leaderboard);
+  - mute.
 
 ### 3.2 Nickname screen
-- Shown before the first game, and whenever the player picks "שנה כינוי".
-- One text input: `dir="auto"` (Hebrew or English), font size ≥ 16px (prevents iOS auto-zoom), max 16 characters, no autocomplete, autocapitalize or spellcheck.
-- Validation: trimmed, inner spaces collapsed, 2–16 characters made of letters (any language), digits, space, `_ . - '`. Errors are shown in Hebrew under the field.
+- Shown before the first game, and whenever the player taps the nickname button.
+- Title **"הכינוי שלך"**.
+- One text input: `dir="auto"` (Hebrew or English), placeholder "עד 16 תווים", font size ≥ 16px (prevents iOS auto-zoom), max 16 characters, no autocomplete, autocapitalize or spellcheck.
+- Buttons **"שמירה"** and **"ביטול"**.
+- Validation: trimmed, inner spaces collapsed, 2–16 characters made of letters (any language), digits, space, `_ . - '`. Short Hebrew errors are shown under the field: "לפחות 2 תווים", "עד 16 תווים", "רק אותיות, מספרים ורווח".
 - Stored in `localStorage`. No other personal data is asked for or stored.
 - The layout must stay usable while the on-screen keyboard is open.
 
 ### 3.3 Game screen
 - Full-screen canvas, edge to edge (behind the notch and home bar).
-- HUD inside the safe area: current height in meters, a pause button and a mute button (touch targets ≥ 48px).
+- HUD inside the safe area: current height (for example "34 מ'"), a pause button and a mute button (touch targets ≥ 48px).
+- At the start of the first game in a session, a short hint fades out after about 3 seconds: **"גררו ימינה ושמאלה"** on touch screens, **"חיצים ימינה ושמאלה"** with a keyboard.
 - A one-time banner **"הגעת לפסגת הר שכניה!"** when the player passes the summit height.
 
 ### 3.4 Pause overlay
 - Opens from the pause button, when the tab or app goes to the background, or when a phone is rotated to landscape.
-- Buttons: **"המשך"** (resume), **"למסך הראשי"** (main menu).
+- Title **"הפסקה"**; buttons **"המשך"** (resume) and **"תפריט"** (main menu).
 
 ### 3.5 Game-over screen
-- Final score, personal best, and a **"שיא אישי חדש!"** badge when earned.
-- **Top-10 leaderboard** (rank, nickname, score), shared by all players via Cloud Firestore. The player's own row is highlighted. If the player isn't in the top 10, their best is shown below the table.
-- Loading state, and an error state with **"נסה שוב"** (also used in offline mode).
-- Buttons: **"שחק שוב"** (play again, the largest button), **"למסך הראשי"**.
+- The title says what happened: **"נפלת!"** or **"העירות את ההאסקי!"**.
+- The final height, with a **"שיא חדש!"** badge when it's a new personal best; otherwise the personal best ("שיא: …").
+- **Top-10 leaderboard** under the heading **"שיאים"** (rank, nickname, score, no column headers), shared by all players via Cloud Firestore. The player's own row is highlighted. If the player isn't in the top 10, their best is shown below the list.
+- Short states: "טוען…", "עוד אין שיאים", "אין חיבור" / "לא הצלחנו לטעון" with **"נסה שוב"**.
+- Buttons, side by side: **"שוב"** (play again) and **"תפריט"**.
 
 ### 3.6 Rotate overlay
-- On phones in landscape: **"נא לסובב את המכשיר לאורך"**. The game pauses while it is shown.
+- On phones in landscape: **"סובבו את הטלפון"**. The game pauses while it is shown.
 
 ---
 
@@ -259,7 +269,7 @@ public/
 
 ## 9. Acceptance checklist
 
-- [ ] Start, nickname, game, pause, game-over and rotate screens all work, all in Hebrew, RTL.
+- [ ] Start, nickname, game, pause, game-over and rotate screens all work, all in Hebrew, RTL, with minimal text.
 - [ ] Hebrew and English nicknames display correctly everywhere (`dir="auto"`).
 - [ ] The strawberry auto-bounces; steering works by touch-drag, arrows and A/D; the screen wraps horizontally.
 - [ ] Cracked rocks break after one bounce; a husky ends the game; a tiramisu boosts.

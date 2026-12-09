@@ -38,7 +38,6 @@
       <!-- HUD (in-game) -->
       <div id="hud" hidden>
         <div class="hud-score" aria-live="off">
-          <span data-str="hudHeight"></span>
           <bdi id="hud-score" class="num">0</bdi>
           <span data-str="metersShort"></span>
         </div>
@@ -52,9 +51,11 @@
         </div>
       </div>
 
+      <!-- Short steering hint, shown once at the start of the first game -->
+      <div id="steer-hint" class="steer-hint" hidden></div>
+
       <div id="summit-banner" class="banner" hidden>
         <strong data-str="summitTitle"></strong>
-        <span data-str="summitSub"></span>
       </div>
 
       <!-- Start screen -->
@@ -62,29 +63,21 @@
         <div class="card card-start scrollable">
           <canvas class="hero" data-sprite="strawberry"></canvas>
           <h1 data-str="title"></h1>
-          <p class="subtitle" data-str="subtitle"></p>
-          <button type="button" id="btn-play" class="btn btn-primary" data-str="play"></button>
-          <div class="nick-row">
-            <span data-str="yourNickname"></span>
-            <bdi id="start-nickname" dir="auto"></bdi>
-            <button type="button" id="btn-change-nick" class="btn btn-link" data-str="changeNickname"></button>
-          </div>
-          <h2 data-str="howToTitle"></h2>
-          <ul class="howto">
-            <li data-str="howTo1"></li>
-            <li data-str="howTo2"></li>
-            <li data-str="howTo3"></li>
-            <li data-str="howTo4"></li>
-            <li data-str="howTo5"></li>
-          </ul>
+          <button type="button" id="btn-play" class="btn btn-primary btn-play" data-str="play"></button>
           <ul class="legend">
             <li><canvas data-sprite="rock0"></canvas><span data-str="legendRock"></span></li>
             <li><canvas data-sprite="rock_cracked"></canvas><span data-str="legendCracked"></span></li>
             <li><canvas data-sprite="rock0 husky_sleep"></canvas><span data-str="legendHusky"></span></li>
             <li><canvas data-sprite="tiramisu"></canvas><span data-str="legendTiramisu"></span></li>
           </ul>
-          <div class="row">
-            <button type="button" id="btn-leaderboard" class="btn btn-secondary" data-str="leaderboard"></button>
+          <div class="row tools">
+            <button type="button" id="btn-change-nick" class="btn btn-secondary btn-nick" data-str-label="changeNickname">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5V20h2.5L17 9.5 14.5 7 4 17.5zM19.7 6.8a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0l-1.2 1.2 2.5 2.5 1.2-1.2z"/></svg>
+              <bdi id="start-nickname" dir="auto"></bdi>
+            </button>
+            <button type="button" id="btn-leaderboard" class="icon-btn icon-btn-light" data-str-label="leaderboard">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/><rect x="7" y="20" width="10" height="2" rx="1"/></svg>
+            </button>
             <button type="button" class="icon-btn icon-btn-light mute-btn" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
             </button>
@@ -96,7 +89,6 @@
       <section class="screen screen-top" data-screen="nickname" hidden>
         <form id="nick-form" class="card card-nick" novalidate autocomplete="off">
           <h2><label for="nick-input" data-str="nicknameTitle"></label></h2>
-          <p class="hint" data-str="nicknameHint"></p>
           <input id="nick-input" name="nickname" type="text" dir="auto" maxlength="16"
                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                  enterkeyhint="go" inputmode="text">
@@ -112,7 +104,6 @@
       <section class="screen" data-screen="leaderboard" hidden>
         <div class="card card-board">
           <h2 data-str="leaderboard"></h2>
-          <div class="board-head"><span data-str="colRank"></span><span data-str="colName"></span><span data-str="colScore"></span></div>
           <p id="lb-board-status" class="board-status"></p>
           <ol id="lb-board" class="board scrollable"></ol>
           <div id="lb-mine" class="board-mine" hidden></div>
@@ -133,19 +124,19 @@
       <!-- Game over -->
       <section class="screen" data-screen="gameover" hidden>
         <div class="card card-gameover">
-          <h2 data-str="gameOver"></h2>
-          <p id="go-reason" class="reason"></p>
-          <p class="score-big"><span data-str="reachedHeight"></span> <bdi id="go-score" class="num"></bdi> <span data-str="meters"></span></p>
+          <h2 id="go-title"></h2>
+          <p class="score-big"><bdi id="go-score" class="num"></bdi> <span data-str="metersShort"></span></p>
           <p id="go-newbest" class="badge" data-str="newBest" hidden></p>
-          <p class="best"><span data-str="yourBest"></span> <bdi id="go-best" class="num"></bdi> <span data-str="metersShort"></span></p>
+          <p id="go-best-line" class="best"><span data-str="yourBest"></span> <bdi id="go-best" class="num"></bdi></p>
           <h3 data-str="top10"></h3>
-          <div class="board-head"><span data-str="colRank"></span><span data-str="colName"></span><span data-str="colScore"></span></div>
           <p id="go-board-status" class="board-status"></p>
           <ol id="go-board" class="board scrollable"></ol>
           <div id="go-mine" class="board-mine" hidden></div>
           <button type="button" id="go-retry" class="btn btn-small" data-str="retry" hidden></button>
-          <button type="button" id="btn-again" class="btn btn-primary" data-str="playAgain"></button>
-          <button type="button" id="btn-home" class="btn btn-secondary" data-str="toMenu"></button>
+          <div class="row">
+            <button type="button" id="btn-again" class="btn btn-primary" data-str="playAgain"></button>
+            <button type="button" id="btn-home" class="btn btn-secondary" data-str="toMenu"></button>
+          </div>
         </div>
       </section>
     </div>
@@ -154,7 +145,6 @@
     <div id="rotate" role="alert">
       <div class="rotate-phone" aria-hidden="true"></div>
       <strong data-str="rotateTitle"></strong>
-      <span data-str="rotateSub"></span>
     </div>
   </div>
   <noscript><p class="noscript">כדי לשחק צריך להפעיל JavaScript בדפדפן.</p></noscript>

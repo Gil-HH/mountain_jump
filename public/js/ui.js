@@ -82,7 +82,10 @@ export class UI {
 
   showHud(visible) {
     this.hud.hidden = !visible;
-    if (!visible) this.hideSummitBanner();
+    if (!visible) {
+      this.hideSummitBanner();
+      this.hideSteerHint();
+    }
   }
 
   setScore(meters) {
@@ -143,11 +146,31 @@ export class UI {
 
   // ---- game over ----------------------------------------------------------------
   showGameOver({ score, best, newBest, reason }) {
-    $('#go-reason').textContent = reason === 'husky' ? STR.reasonHusky : STR.reasonFell;
+    $('#go-title').textContent = reason === 'husky' ? STR.reasonHusky : STR.reasonFell;
     $('#go-score').textContent = formatNumber(score);
     $('#go-best').textContent = formatNumber(best);
     $('#go-newbest').hidden = !newBest;
+    $('#go-best-line').hidden = newBest;
     this.show('gameover');
+  }
+
+  // ---- steering hint (a few words, fades out by itself) --------------------------
+  showSteerHint(touch) {
+    const el = $('#steer-hint');
+    el.textContent = touch ? STR.steerTouch : STR.steerKeys;
+    el.hidden = false;
+    el.classList.remove('show');
+    void el.offsetWidth; // restart the CSS animation
+    el.classList.add('show');
+    clearTimeout(this.hintTimer);
+    this.hintTimer = setTimeout(() => this.hideSteerHint(), 3000);
+  }
+
+  hideSteerHint() {
+    clearTimeout(this.hintTimer);
+    const el = $('#steer-hint');
+    el.hidden = true;
+    el.classList.remove('show');
   }
 
   // ---- leaderboard --------------------------------------------------------------

@@ -115,6 +115,8 @@ function submitNickname() {
   }
 }
 
+let steerHintShown = false;
+
 function startGame() {
   world.reset((Math.random() * 2 ** 32) >>> 0);
   renderer.resetScenery();
@@ -125,6 +127,10 @@ function startGame() {
   ui.setScore(0);
   screen = 'playing';
   loop.start();
+  if (!steerHintShown) {
+    steerHintShown = true;
+    ui.showSteerHint(coarsePointer.matches);
+  }
 }
 
 function pauseGame() {
@@ -133,6 +139,7 @@ function pauseGame() {
   input.reset();
   input.enabled = false;
   screen = 'paused';
+  ui.hideSteerHint();
   ui.show('pause');
 }
 

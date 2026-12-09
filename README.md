@@ -66,19 +66,31 @@ Scores are computed in the browser, so a determined player could fake one. That'
 
 ## Deploy (Firebase Hosting)
 
-```bash
-npm install -g firebase-tools
-```
+You need this once: [Node.js](https://nodejs.org) (the LTS version). It includes `npx`, which runs the Firebase tools without installing them globally.
 
-```bash
-firebase login
-```
+1. Get the code onto your computer: on GitHub, switch to the branch with the game, then **Code → Download ZIP**, and unzip it. (Or `git clone` the repository.)
+2. Open a terminal **in the project folder** (the one that contains `firebase.json`):
+   - Windows: open the folder in File Explorer, click the address bar, type `cmd` and press Enter.
+   - Mac: open Terminal, type `cd ` (with a space), drag the folder into the window, and press Enter.
+3. Sign in with the Google account that owns the Firebase project (a browser window opens; answer `y` if asked to install `firebase-tools`):
 
-```bash
-firebase deploy --only hosting,firestore:rules
-```
+   ```bash
+   npx firebase-tools login
+   ```
 
-`firebase.json` serves the `public/` folder. HTML, JS and CSS are sent with `Cache-Control: no-cache`, so phones pick up a new deploy right away. `.firebaserc` already points to `mountain-jump-4bb5b`.
+4. Deploy the game and the security rules:
+
+   ```bash
+   npx firebase-tools deploy --only hosting,firestore:rules
+   ```
+
+5. When it finishes it prints the **Hosting URL**, normally https://mountain-jump-4bb5b.web.app. Open it on your phone.
+
+To update the live game later, get the new code and repeat step 4.
+
+`firebase.json` serves the `public/` folder only (`art-src/` and `tools/` are never uploaded). HTML, JS and CSS are sent with `Cache-Control: no-cache`, so phones pick up a new deploy right away. `.firebaserc` already points to `mountain-jump-4bb5b`.
+
+If the deploy says Hosting isn't set up for the project, open the Firebase console → **Hosting** → **Get started**, click through the steps without running any commands, then repeat step 4.
 
 ## Test with the Firebase emulators (optional)
 
@@ -104,7 +116,7 @@ After deploying, open the Hosting URL on an iPhone (Safari) and an Android phone
 - [ ] Nothing hides behind the notch / Dynamic Island / home bar.
 - [ ] Typing a nickname doesn't zoom the page, and the form stays visible above the keyboard.
 - [ ] Dragging steers smoothly; the strawberry wraps around the edges.
-- [ ] Rotating to landscape shows "נא לסובב את המכשיר לאורך" and pauses; rotating back lets you resume.
+- [ ] Rotating to landscape shows "סובבו את הטלפון" and pauses; rotating back lets you resume.
 - [ ] Switching apps pauses the game; "המשך" resumes without a jump.
 - [ ] Sound plays after the first tap; the mute button works (on iPhone, the silent switch also mutes).
 - [ ] After a game, your score shows in the top 10 (try two phones).

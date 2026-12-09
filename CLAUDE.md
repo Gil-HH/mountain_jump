@@ -68,7 +68,7 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 
 ## Workflow
 
-- Run locally: `python3 -m http.server -d public 8080` (ES modules need http, not `file://`).
+- Run locally: `python3 -m http.server -d public 8000` (ES modules need http, not `file://`).
 - Deploy: `firebase deploy --only hosting,firestore:rules`.
 - Keep `README.md`, `PRD.md` and this file in sync with behaviour changes.
 - After any change, check that it:

@@ -1,0 +1,17 @@
+# Firebase CLI
+.firebase/
+*-debug.log
+firebase-debug.*.log
+
+# Node (only used for local tooling, never by the game)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets (the Firebase web config is public and is committed on purpose)
+.env
+.env.*

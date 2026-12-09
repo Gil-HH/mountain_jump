@@ -95,7 +95,7 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 - The final height, with a **"שיא חדש!"** badge when it's a new personal best; otherwise the personal best ("שיא אישי: …").
 - **Top-10 leaderboard** under the heading **"טבלת שיאים"** (rank, nickname, score, no column headers), shared by all players via Cloud Firestore. The player's own row is highlighted. If the player isn't in the top 10, their best is shown below the list.
 - Short states: "טוען…", "עוד אין שיאים", "אין חיבור" / "לא הצלחנו לטעון" (no retry button here; the leaderboard screen from the start menu has one).
-- Buttons, side by side: **"נסה שוב"** (play again, red) and **"תפריט"**.
+- Buttons, side by side: **"נסה/י שוב"** (play again, red) and **"תפריט"**.
 
 ### 3.6 Rotate overlay
 - On phones in landscape: **"סובבו את הטלפון"**. The game pauses while it is shown.

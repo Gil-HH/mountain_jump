@@ -49,7 +49,7 @@ export const STR = {
   reasonHusky: 'הערת את ההאסקי!',
   yourBest: 'שיא אישי:',
   newBest: 'שיא חדש!',
-  playAgain: 'נסה שוב',
+  playAgain: 'נסה/י שוב',
 
   // leaderboard
   top10: 'טבלת שיאים',
@@ -57,7 +57,7 @@ export const STR = {
   boardError: 'לא הצלחנו לטעון',
   boardOffline: 'אין חיבור',
   boardEmpty: 'עוד אין שיאים',
-  retry: 'נסה שוב',
+  retry: 'נסה/י שוב',
   you: 'את/ה',
   back: 'חזרה',
 

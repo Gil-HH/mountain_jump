@@ -7,7 +7,7 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 - **No build step.** Vanilla HTML/CSS/JS with native ES modules. No bundlers, frameworks, transpilers or npm runtime dependencies. Everything the browser loads lives in `public/`.
 - **Firebase JS SDK is pinned to 13.4.0**, loaded only from `https://www.gstatic.com/firebasejs/13.4.0/firebase-*.js`, and imported only in `public/js/firebase.js`. That module is loaded with a dynamic `import()` so a CDN or network failure leaves the game playable. Don't upgrade it without asking. Keep `initializeAuth` (not `getAuth`): it avoids loading the popup/redirect iframe from apis.google.com, which anonymous auth never needs.
 - **The whole UI is in Hebrew.** Every user-visible string lives in `public/js/strings.js` and reaches the page through `data-str` attributes or `ui.js`. Never hard-code UI text in other JS files. The only Hebrew written directly in `index.html` is what has to work before JS runs: `<title>`, the meta description and `<noscript>`.
-- **Menus use minimal text:** short labels and icons, no explanatory paragraphs or instructions. The only gameplay hint is the brief steering hint at the start of the first game.
+- **Menus use minimal text:** short labels and icons, no explanatory paragraphs. Instructions live only on the instructions screen behind the start screen's help button (one full sentence each), plus the brief steering hint at the start of the first game.
 - **No personal data** beyond a nickname. Auth is Firebase Anonymous Auth only.
 - The game must stay **fully playable offline**, or when Firebase fails or isn't configured.
 - Don't add boost platforms, device-tilt controls or landscape play (see PRD non-goals).

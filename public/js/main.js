@@ -267,13 +267,18 @@ const on = (id, fn) => document.getElementById(id).addEventListener('click', fn)
 on('btn-play', requestPlay);
 on('btn-change-nick', () => { pendingPlay = false; openNickname(); });
 on('btn-leaderboard', showLeaderboard);
+on('btn-help', () => {
+  screen = 'help';
+  ui.show('help');
+  ui.paintIcons(); // icons can only be painted once their screen is visible
+});
+on('help-back', showStart);
 on('lb-back', showStart);
 on('btn-pause', pauseGame);
 on('btn-resume', resumeGame);
 on('btn-pause-menu', showStart);
 on('btn-again', () => { sfx.unlock(); startGame(); });
 on('btn-home', showStart);
-on('go-retry', () => refreshBoard('go', true));
 on('lb-retry', () => refreshBoard('lb', false));
 on('nick-cancel', () => { ui.blurNickname(); showStart(); });
 document.getElementById('nick-form').addEventListener('submit', (e) => {

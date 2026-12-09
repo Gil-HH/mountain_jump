@@ -60,13 +60,16 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 **Menus use minimal text:** short labels and icons, no explanatory paragraphs.
 
 ### 3.1 Start screen
-- A strawberry illustration and the game title.
-- A big **"שחק"** (play) button.
-- A row of four icons drawn from the game sprites, each with a one-word caption: rock **"קופצים"**, cracked rock **"נשבר"**, husky **"לא לנחות"**, tiramisu **"הזנקה"**.
+- A strawberry illustration, the game title and a big **"שחק"** (play) button.
+- A small help button ("?") in the top corner (right, in RTL) opens the **instructions screen** (§3.1a).
 - A toolbar:
   - a nickname button (pencil icon + current nickname, or "כינוי" before one is chosen);
   - a trophy button (leaderboard);
   - mute.
+
+### 3.1a Instructions screen
+- Title **"איך משחקים?"**, then one full Hebrew sentence per instruction, each next to an icon drawn from the game sprites: steering (finger drag / arrow keys), rock, cracked rock, husky, tiramisu, wrap-around, and how the score works.
+- A **"חזרה"** button back to the start screen.
 
 ### 3.2 Nickname screen
 - Shown before the first game, and whenever the player taps the nickname button.
@@ -85,14 +88,14 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 
 ### 3.4 Pause overlay
 - Opens from the pause button, when the tab or app goes to the background, or when a phone is rotated to landscape.
-- Title **"הפסקה"**; buttons **"המשך"** (resume) and **"תפריט"** (main menu).
+- No title; buttons **"המשך"** (resume) and **"תפריט"** (main menu).
 
 ### 3.5 Game-over screen
-- The title says what happened: **"נפלת!"** or **"הערתם את ההאסקי!"**.
+- The title says what happened: **"נפלת!"** or **"הערת את ההאסקי!"**.
 - The final height, with a **"שיא חדש!"** badge when it's a new personal best; otherwise the personal best ("שיא אישי: …").
 - **Top-10 leaderboard** under the heading **"טבלת שיאים"** (rank, nickname, score, no column headers), shared by all players via Cloud Firestore. The player's own row is highlighted. If the player isn't in the top 10, their best is shown below the list.
-- Short states: "טוען…", "עוד אין שיאים", "אין חיבור" / "לא הצלחנו לטעון" with **"נסה שוב"**.
-- Buttons, side by side: **"שוב"** (play again) and **"תפריט"**.
+- Short states: "טוען…", "עוד אין שיאים", "אין חיבור" / "לא הצלחנו לטעון" (no retry button here; the leaderboard screen from the start menu has one).
+- Buttons, side by side: **"נסה שוב"** (play again, red) and **"תפריט"**.
 
 ### 3.6 Rotate overlay
 - On phones in landscape: **"סובבו את הטלפון"**. The game pauses while it is shown.
@@ -151,13 +154,14 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 | 250–700 m | Oak forest | Oaks and stone terraces, warm afternoon light |
 | 700–1000 m | Rocky slope | Bare rock, sunset sky |
 | 800 m | **Village ledge** | A wide, safe ledge with a mosque (green dome, minaret) and a green village sign reading "כאוכאו" |
-| 1000 m | **Summit** | A wide summit plateau with the summit flag and a deli with the shop sign "טוטסי"; one-time banner "הגעת לפסגת הר שכניה!" |
+| 1000 m | **Summit** | A wide summit plateau with the summit flag; one-time banner "הגעת לפסגת הר שכניה!" |
+| 1200 m | **Deli ledge** | A wide, safe ledge above the clouds with a deli and its shop sign "טוטסי" |
 | 1000–2000 m | Clouds | Above the clouds, dusk |
 | 2000 m + | Night | Stars and moon, endless |
 
 Each zone has a painted full-screen scene (`bg_valley`, `bg_oak`, `bg_rocky`, `bg_clouds`, `bg_night`). The scene covers the screen, pans slowly upward through the picture as the player climbs through the zone, and cross-fades into the next zone's scene. A light dark wash keeps the pale rocks readable on top of it. The starting meadow has olive and oak trees, a bush and a boulder standing on it; higher up, only faint clouds drift by in front of the painting. Without the scene images, the drawn sky gradients, sun, moon, stars and hills are the fallback.
 
-The two landmark ledges (800 m and the summit) are ordinary safe stepping stones for the fairness guarantee. Their buildings are drawn behind the rocks. The sign words are pure Hebrew from `strings.js`, pre-rendered right-to-left into the sprite cache.
+The three landmark ledges (800 m, the summit and 1200 m) are ordinary safe stepping stones for the fairness guarantee. Their buildings are drawn behind the rocks. The sign words are pure Hebrew from `strings.js`, pre-rendered right-to-left into the sprite cache.
 
 ### 4.7 Sound
 - Short sound effects synthesized with the Web Audio API (no audio files): bounce, crack, tiramisu boost, husky woof, game over.
@@ -274,7 +278,7 @@ public/
 - [ ] The strawberry auto-bounces; steering works by touch-drag, arrows and A/D; the screen wraps horizontally.
 - [ ] Cracked rocks break after one bounce; a husky ends the game; a tiramisu boosts.
 - [ ] Difficulty visibly increases with height; there is always a reachable path.
-- [ ] Scenery changes with height; the mosque with the "כאוכאו" sign appears at 800 m; the summit has the flag and the "טוטסי" deli; the summit banner appears once per run.
+- [ ] Scenery changes with height; the mosque with the "כאוכאו" sign appears at 800 m; the summit has the flag; the "טוטסי" deli appears at 1200 m; the summit banner appears once per run.
 - [ ] The game runs at the same speed at 60 Hz and 120 Hz.
 - [ ] iPhone Safari and Android Chrome: no zoom, scrolling, pull-to-refresh, text selection or callouts; nothing hidden by the notch or home bar; the keyboard doesn't break the nickname screen; the rotate message shows in landscape.
 - [ ] Switching apps or tabs pauses the game; resuming is clean.

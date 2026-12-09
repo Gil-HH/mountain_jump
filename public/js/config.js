@@ -37,6 +37,7 @@ export const PLATFORM = {
   huskyTop: 27,          // a husky lies on its rock: landing line is this far above the rock top (its back, measured by tools/prepare_sprites.py)
   summitW: 170,
   villageW: 170,
+  deliW: 150,
 };
 
 export const TIRAMISU = { w: 40, h: 36, bob: 4 };
@@ -62,6 +63,8 @@ export const DIFFICULTY = {
 export const SUMMIT_METERS = 1000;
 // Landmark ledge on the way up: a mosque with a village sign (before the summit).
 export const VILLAGE_METERS = 800;
+// Ledge with the deli, above the summit.
+export const DELI_METERS = 1200;
 export const ZONES = [
   { id: 'valley', from: 0,    sky: ['#7ec8f2', '#dff3ff'] },
   { id: 'oak',    from: 250,  sky: ['#69aee6', '#ffe7b0'] },

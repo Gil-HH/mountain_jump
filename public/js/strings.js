@@ -7,13 +7,20 @@ export const STR = {
 
   // start screen
   play: 'שחק',
-  legendRock: 'קופצים',
-  legendCracked: 'נשבר',
-  legendHusky: 'לא לנחות',
-  legendTiramisu: 'הזנקה',
+  help: 'הוראות',
   changeNickname: 'שינוי כינוי',
   noNicknameYet: 'כינוי',
   leaderboard: 'שיאים',
+
+  // instructions (behind the help button on the start screen): one full sentence each
+  helpTitle: 'איך משחקים?',
+  helpSteer: 'התות קופץ לבד. בטלפון גוררים את האצבע ימינה ושמאלה, ובמחשב משתמשים במקשי החיצים.',
+  helpWrap: 'מי שיוצא מצד אחד של המסך נכנס מהצד השני.',
+  helpRock: 'על סלע רגיל אפשר לקפוץ שוב ושוב.',
+  helpCracked: 'סלע סדוק מחזיק קפיצה אחת בלבד ואז מתפורר.',
+  helpHusky: 'אסור לנחות על ההאסקי הישן: הוא מתעורר והמשחק נגמר.',
+  helpTiramisu: 'טירמיסו מזניק את התות גבוה למעלה.',
+  helpScore: 'הניקוד הוא הגובה הכי גבוה שמגיעים אליו, במטרים.',
 
   // steering hint (shown briefly at the start of the first game)
   steerTouch: 'גררו ימינה ושמאלה',
@@ -36,16 +43,15 @@ export const STR = {
   summitTitle: 'הגעת לפסגת הר שכניה!',
 
   // pause
-  pausedTitle: 'הפסקה',
   resume: 'המשך',
   toMenu: 'תפריט',
 
   // game over
   reasonFell: 'נפלת!',
-  reasonHusky: 'הערתם את ההאסקי!',
+  reasonHusky: 'הערת את ההאסקי!',
   yourBest: 'שיא אישי:',
   newBest: 'שיא חדש!',
-  playAgain: 'שוב',
+  playAgain: 'נסה שוב',
 
   // leaderboard
   top10: 'טבלת שיאים',

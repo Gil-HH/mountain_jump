@@ -4,7 +4,7 @@
 
 import { WORLD_W, UNITS_PER_METER, ZONES, ZONE_BLEND_METERS, MAX_DPR, PLATFORM, TIRAMISU, PLAYER, POOLS } from './config.js';
 import { buildSpriteCache, drawSprite, crackSplit, groundSurface, backdrops } from './sprites.js';
-import { ROCK, CRACKED, HUSKY, GROUND, SUMMIT, VILLAGE, PARTICLE_DEBRIS } from './world.js';
+import { ROCK, CRACKED, HUSKY, GROUND, SUMMIT, VILLAGE, DELI, PARTICLE_DEBRIS } from './world.js';
 
 const DECOR_PARALLAX = 0.45;
 const HILLS_PARALLAX = 0.1;
@@ -184,15 +184,16 @@ export class Renderer {
 
     // Landmark buildings stand on their ledges and are drawn behind all rocks.
     for (const p of world.platforms) {
-      if (!p.active || (p.type !== VILLAGE && p.type !== SUMMIT)) continue;
+      if (!p.active || (p.type !== VILLAGE && p.type !== SUMMIT && p.type !== DELI)) continue;
       const sy = vh - (p.y - cam);
       if (sy > vh + 160 || sy < -20) continue;
       if (p.type === VILLAGE) {
         drawSprite(ctx, c, 'mosque', p.x + 50, sy + 4 - 116, 120, 116);
         drawSprite(ctx, c, 'village_sign', p.x + 4, sy + 4 - 48, 56, 48);
+      } else if (p.type === DELI) {
+        drawSprite(ctx, c, 'deli', p.x + (p.w - 100) / 2, sy + 4 - 88, 100, 88);
       } else {
-        drawSprite(ctx, c, 'deli', p.x + 4, sy + 4 - 88, 100, 88);
-        drawSprite(ctx, c, 'flag', p.x + PLATFORM.summitW - 52, sy - 56, 36, 60);
+        drawSprite(ctx, c, 'flag', p.x + (p.w - 36) / 2, sy - 56, 36, 60);
       }
     }
 
@@ -214,6 +215,7 @@ export class Renderer {
           break;
         case SUMMIT:
         case VILLAGE:
+        case DELI:
           drawSprite(ctx, c, 'summit_rock', p.x, sy, p.w, 30);
           break;
         case ROCK:

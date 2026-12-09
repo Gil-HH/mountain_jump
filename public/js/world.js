@@ -2,7 +2,7 @@
 
 import {
   WORLD_W, UNITS_PER_METER, PHYSICS, PLAYER, PLATFORM, TIRAMISU, POOLS,
-  DIFFICULTY, SUMMIT_METERS, VILLAGE_METERS, TIMING, MAX_SAFE_GAP,
+  DIFFICULTY, SUMMIT_METERS, VILLAGE_METERS, DELI_METERS, TIMING, MAX_SAFE_GAP,
 } from './config.js';
 import { Player } from './player.js';
 
@@ -12,6 +12,7 @@ export const HUSKY = 2;
 export const GROUND = 3;
 export const SUMMIT = 4;
 export const VILLAGE = 5;   // landmark ledge with the mosque
+export const DELI = 6;      // landmark ledge with the deli
 
 export const PARTICLE_DEBRIS = 0;
 export const PARTICLE_SPARKLE = 1;
@@ -86,6 +87,7 @@ export class World {
     this.summitReached = false;
     this.summitPlaced = false;
     this.villagePlaced = false;
+    this.deliPlaced = false;
     this.caughtBy = null;
 
     // Starting ground, full width.
@@ -204,7 +206,19 @@ export class World {
       return;
     }
 
-    // Summit plateau: one wide, safe rock at the summit height (with the flag and the deli).
+    // Deli ledge: one wide, safe rock with the deli, near one side of the screen.
+    if (!this.deliPlaced && y >= DELI_METERS * UNITS_PER_METER) {
+      this.deliPlaced = true;
+      const x = rng() < 0.5 ? 10 : WORLD_W - PLATFORM.deliW - 10;
+      this.spawnPlatform(DELI, x, y, PLATFORM.deliW);
+      this.lastSafeY = y;
+      this.lastSafeX = x;
+      this.lastSafeW = PLATFORM.deliW;
+      this.lastRowHusky = false;
+      return;
+    }
+
+    // Summit plateau: one wide, safe rock at the summit height (with the flag).
     if (!this.summitPlaced && y >= SUMMIT_METERS * UNITS_PER_METER) {
       this.summitPlaced = true;
       const x = (WORLD_W - PLATFORM.summitW) / 2;

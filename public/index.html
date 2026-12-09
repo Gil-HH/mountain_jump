@@ -69,15 +69,12 @@
       <!-- Start screen -->
       <section class="screen" data-screen="start">
         <div class="card card-start scrollable">
+          <button type="button" id="btn-help" class="icon-btn icon-btn-light help-btn" data-str-label="help">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.1 15.5h1.8v1.8h-1.8zM12 6.5a3.6 3.6 0 0 0-3.6 3.6h1.8a1.8 1.8 0 1 1 3.6 0c0 1.8-2.7 1.6-2.7 4.5h1.8c0-2 2.7-2.3 2.7-4.5A3.6 3.6 0 0 0 12 6.5z"/></svg>
+          </button>
           <canvas class="hero" data-sprite="strawberry"></canvas>
           <h1 data-str="title"></h1>
           <button type="button" id="btn-play" class="btn btn-primary btn-play" data-str="play"></button>
-          <ul class="legend">
-            <li><canvas data-sprite="rock0"></canvas><span data-str="legendRock"></span></li>
-            <li><canvas data-sprite="rock_cracked"></canvas><span data-str="legendCracked"></span></li>
-            <li><canvas data-sprite="rock0 husky_sleep"></canvas><span data-str="legendHusky"></span></li>
-            <li><canvas data-sprite="tiramisu"></canvas><span data-str="legendTiramisu"></span></li>
-          </ul>
           <div class="row tools">
             <button type="button" id="btn-change-nick" class="btn btn-secondary btn-nick" data-str-label="changeNickname">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5V20h2.5L17 9.5 14.5 7 4 17.5zM19.7 6.8a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0l-1.2 1.2 2.5 2.5 1.2-1.2z"/></svg>
@@ -90,6 +87,23 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- Instructions (from the help button) -->
+      <section class="screen" data-screen="help" hidden>
+        <div class="card card-help scrollable">
+          <h2 data-str="helpTitle"></h2>
+          <ul class="help-list">
+            <li><canvas data-sprite="strawberry"></canvas><p data-str="helpSteer"></p></li>
+            <li><canvas data-sprite="rock0"></canvas><p data-str="helpRock"></p></li>
+            <li><canvas data-sprite="rock_cracked"></canvas><p data-str="helpCracked"></p></li>
+            <li><canvas data-sprite="rock0 husky_sleep"></canvas><p data-str="helpHusky"></p></li>
+            <li><canvas data-sprite="tiramisu"></canvas><p data-str="helpTiramisu"></p></li>
+            <li><span class="help-mark" aria-hidden="true">⇆</span><p data-str="helpWrap"></p></li>
+            <li><span class="help-mark" aria-hidden="true">▲</span><p data-str="helpScore"></p></li>
+          </ul>
+          <button type="button" id="help-back" class="btn btn-primary" data-str="back"></button>
         </div>
       </section>
 
@@ -123,7 +137,6 @@
       <!-- Pause -->
       <section class="screen" data-screen="pause" hidden>
         <div class="card card-pause">
-          <h2 data-str="pausedTitle"></h2>
           <button type="button" id="btn-resume" class="btn btn-primary" data-str="resume"></button>
           <button type="button" id="btn-pause-menu" class="btn btn-secondary" data-str="toMenu"></button>
         </div>
@@ -140,7 +153,6 @@
           <p id="go-board-status" class="board-status"></p>
           <ol id="go-board" class="board scrollable"></ol>
           <div id="go-mine" class="board-mine" hidden></div>
-          <button type="button" id="go-retry" class="btn btn-small" data-str="retry" hidden></button>
           <div class="row">
             <button type="button" id="btn-again" class="btn btn-primary" data-str="playAgain"></button>
             <button type="button" id="btn-home" class="btn btn-secondary" data-str="toMenu"></button>

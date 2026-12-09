@@ -47,7 +47,7 @@ export class UI {
     $('#game').setAttribute('aria-label', STR.canvasLabel);
   }
 
-  // Paints sprites into the small <canvas data-sprite="key"> icons (start screen legend).
+  // Paints sprites into the small <canvas data-sprite="key"> icons (instructions screen).
   paintIcons() {
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     for (const cv of document.querySelectorAll('canvas[data-sprite]')) {
@@ -179,11 +179,11 @@ export class UI {
   renderBoard(which, state) {
     const list = $(`#${which}-board`);
     const status = $(`#${which}-board-status`);
-    const retry = $(`#${which}-retry`);
+    const retry = $(`#${which}-retry`); // the game-over screen has none
     const mine = $(`#${which}-mine`);
     list.replaceChildren();
     mine.hidden = true;
-    retry.hidden = !(state.status === 'error' || state.status === 'offline');
+    if (retry) retry.hidden = !(state.status === 'error' || state.status === 'offline');
 
     if (state.status === 'loading') {
       status.textContent = STR.loading;

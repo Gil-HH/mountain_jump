@@ -363,32 +363,56 @@ h3 {
 }
 
 
-.legend {
+/* Help button: top corner of the start card (the start side, right in RTL). */
+.card-start {
+  position: relative;
+}
+
+.help-btn {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  width: 44px;
+  height: 44px;
+}
+
+.help-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-
-.legend li {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 2px 6px;
-  border-radius: 12px;
-  background: rgba(60, 40, 20, 0.05);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.2;
+  gap: 10px;
+  text-align: start;
 }
 
-.legend canvas {
-  width: 52px;
+.help-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(60, 40, 20, 0.05);
+}
+
+.help-list canvas,
+.help-mark {
+  width: 48px;
   height: 40px;
   flex: none;
+}
+
+.help-mark {
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: var(--red-dark);
+}
+
+.help-list p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .btn-play {
@@ -640,14 +664,6 @@ h3 {
   }
   .card-nick .hint {
     font-size: 13px;
-  }
-}
-
-/* Narrow phones (320–360px): smaller legend icons. */
-@media (max-width: 360px) {
-  .legend canvas {
-    width: 44px;
-    height: 34px;
   }
 }
 

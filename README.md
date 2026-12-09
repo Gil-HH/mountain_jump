@@ -25,7 +25,7 @@ The whole game UI is in Hebrew (RTL). It runs on desktop and is tuned for iPhone
 | Sleeping husky | Landing on it ends the game |
 | Tiramisu | Touch it for a huge boost upward |
 
-The screen wraps left/right. Your score is the highest point you reached, in meters. At 800 m you pass a ledge with a mosque and the village sign "כאוכאו". At 1,000 m you reach the summit, with the summit flag and the "טוטסי" deli, and a "summit of Mount Shechania" banner. Then the climb continues above the clouds into the night sky. The game gets harder as you climb: wider gaps, more cracked rocks and huskies, fewer tiramisus.
+The screen wraps left/right. Your score is the highest point you reached, in meters. At 800 m you pass a ledge with a mosque and the village sign "כאוכאו". At 1,000 m you reach the summit, with its flag and a "summit of Mount Shechania" banner, and at 1,200 m, above the clouds, the "טוטסי" deli. Then the climb continues above the clouds into the night sky. The game gets harder as you climb: wider gaps, more cracked rocks and huskies, fewer tiramisus.
 
 ## Run locally
 
@@ -154,7 +154,7 @@ Every sprite has a built-in drawing in code. You can replace any of them with ge
 | `tiramisu` | 40 × 36 | no glow (the game adds it) |
 | `mosque` | 120 × 116 | landmark at 800 m, no sign |
 | `village_sign` | 56 × 48 | blank green board; the game writes "כאוכאו" on it |
-| `deli` | 100 × 88 | blank red sign board; the game writes "טוטסי" on it |
+| `deli` | 100 × 88 | at 1,200 m; blank red sign board, the game writes "טוטסי" on it |
 | `olive`, `oak`, `bush`, `boulder` | 64×60, 72×74, 46×26, 48×30 | stand on the starting meadow |
 | `cloud`, `cloud_small` | 140×56, 84×34 | drift by in front of the scenes |
 | `ground` | 360 × 150 | the starting meadow; fills the width, flowers above the grass line |

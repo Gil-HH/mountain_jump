@@ -29,7 +29,7 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 5. Crisp canvas: backing store = CSS size × `min(devicePixelRatio, 2)`. Rebuild the sprite cache on resize.
 6. Steer with Pointer Events (`setPointerCapture`, handle `pointercancel`). Touch targets ≥ 48px. No hover-only UI. **Never use device tilt** (iOS needs a permission prompt).
 7. Inputs: `font-size` ≥ 16px (prevents iOS auto-zoom). The layout must not break when the on-screen keyboard opens: keep forms in the upper part of the screen and don't pin anything to the bottom on the nickname screen.
-8. Portrait only on phones: the rotate overlay shows (and the game pauses) for `(orientation: landscape) and (pointer: coarse) and (max-height: 540px)`.
+8. Portrait only on phones: `main.js` adds `html.landscape-phone` (rotate overlay shown, game paused) when the pointer is coarse, the screen's short side is ≤ 540px and the **device** is in landscape (`screen.orientation`). Don't use the CSS `orientation` media query for this: the on-screen keyboard makes a portrait viewport look landscape.
 9. `visibilitychange` → hidden: pause the game and suspend audio. When the page is visible again, the player resumes from the pause overlay. Resuming resets the loop clock, so there's no dt spike. Clear input state (keys, pointers) on pause and on `blur`.
 10. Smooth 60 fps on mid-range Android:
     - Never use `shadowBlur`, canvas `filter`, or new gradients/paths per frame.

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#7ec8f2">
+  <meta name="description" content="משחק קפיצות: עזרו לתות לטפס אל פסגת הר שכניה">
+  <title>המסע לפסגת הר שכניה</title>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="game" role="img"></canvas>
+
+      <!-- HUD (in-game) -->
+      <div id="hud" hidden>
+        <div class="hud-score" aria-live="off">
+          <span data-str="hudHeight"></span>
+          <bdi id="hud-score" class="num">0</bdi>
+          <span data-str="metersShort"></span>
+        </div>
+        <div class="hud-buttons">
+          <button type="button" class="icon-btn mute-btn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+          </button>
+          <button type="button" id="btn-pause" class="icon-btn" data-str-label="pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="summit-banner" class="banner" hidden>
+        <strong data-str="summitTitle"></strong>
+        <span data-str="summitSub"></span>
+      </div>
+
+      <!-- Start screen -->
+      <section class="screen" data-screen="start">
+        <div class="card card-start scrollable">
+          <canvas class="hero" data-sprite="strawberry"></canvas>
+          <h1 data-str="title"></h1>
+          <p class="subtitle" data-str="subtitle"></p>
+          <button type="button" id="btn-play" class="btn btn-primary" data-str="play"></button>
+          <div class="nick-row">
+            <span data-str="yourNickname"></span>
+            <bdi id="start-nickname" dir="auto"></bdi>
+            <button type="button" id="btn-change-nick" class="btn btn-link" data-str="changeNickname"></button>
+          </div>
+          <h2 data-str="howToTitle"></h2>
+          <ul class="howto">
+            <li data-str="howTo1"></li>
+            <li data-str="howTo2"></li>
+            <li data-str="howTo3"></li>
+            <li data-str="howTo4"></li>
+            <li data-str="howTo5"></li>
+          </ul>
+          <ul class="legend">
+            <li><canvas data-sprite="rock0"></canvas><span data-str="legendRock"></span></li>
+            <li><canvas data-sprite="rock_cracked"></canvas><span data-str="legendCracked"></span></li>
+            <li><canvas data-sprite="rock0 husky_sleep"></canvas><span data-str="legendHusky"></span></li>
+            <li><canvas data-sprite="tiramisu"></canvas><span data-str="legendTiramisu"></span></li>
+          </ul>
+          <div class="row">
+            <button type="button" id="btn-leaderboard" class="btn btn-secondary" data-str="leaderboard"></button>
+            <button type="button" class="icon-btn icon-btn-light mute-btn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nickname -->
+      <section class="screen screen-top" data-screen="nickname" hidden>
+        <form id="nick-form" class="card card-nick" novalidate autocomplete="off">
+          <h2><label for="nick-input" data-str="nicknameTitle"></label></h2>
+          <p class="hint" data-str="nicknameHint"></p>
+          <input id="nick-input" name="nickname" type="text" dir="auto" maxlength="16"
+                 autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                 enterkeyhint="go" inputmode="text">
+          <p id="nick-error" class="error" role="alert"></p>
+          <div class="row">
+            <button type="submit" class="btn btn-primary" data-str="nicknameSave"></button>
+            <button type="button" id="nick-cancel" class="btn btn-secondary" data-str="cancel"></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Leaderboard (from the start screen) -->
+      <section class="screen" data-screen="leaderboard" hidden>
+        <div class="card card-board">
+          <h2 data-str="leaderboard"></h2>
+          <div class="board-head"><span data-str="colRank"></span><span data-str="colName"></span><span data-str="colScore"></span></div>
+          <p id="lb-board-status" class="board-status"></p>
+          <ol id="lb-board" class="board scrollable"></ol>
+          <div id="lb-mine" class="board-mine" hidden></div>
+          <button type="button" id="lb-retry" class="btn btn-small" data-str="retry" hidden></button>
+          <button type="button" id="lb-back" class="btn btn-secondary" data-str="back"></button>
+        </div>
+      </section>
+
+      <!-- Pause -->
+      <section class="screen" data-screen="pause" hidden>
+        <div class="card card-pause">
+          <h2 data-str="pausedTitle"></h2>
+          <button type="button" id="btn-resume" class="btn btn-primary" data-str="resume"></button>
+          <button type="button" id="btn-pause-menu" class="btn btn-secondary" data-str="toMenu"></button>
+        </div>
+      </section>
+
+      <!-- Game over -->
+      <section class="screen" data-screen="gameover" hidden>
+        <div class="card card-gameover">
+          <h2 data-str="gameOver"></h2>
+          <p id="go-reason" class="reason"></p>
+          <p class="score-big"><span data-str="reachedHeight"></span> <bdi id="go-score" class="num"></bdi> <span data-str="meters"></span></p>
+          <p id="go-newbest" class="badge" data-str="newBest" hidden></p>
+          <p class="best"><span data-str="yourBest"></span> <bdi id="go-best" class="num"></bdi> <span data-str="metersShort"></span></p>
+          <h3 data-str="top10"></h3>
+          <div class="board-head"><span data-str="colRank"></span><span data-str="colName"></span><span data-str="colScore"></span></div>
+          <p id="go-board-status" class="board-status"></p>
+          <ol id="go-board" class="board scrollable"></ol>
+          <div id="go-mine" class="board-mine" hidden></div>
+          <button type="button" id="go-retry" class="btn btn-small" data-str="retry" hidden></button>
+          <button type="button" id="btn-again" class="btn btn-primary" data-str="playAgain"></button>
+          <button type="button" id="btn-home" class="btn btn-secondary" data-str="toMenu"></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Phones in landscape -->
+    <div id="rotate" role="alert">
+      <div class="rotate-phone" aria-hidden="true"></div>
+      <strong data-str="rotateTitle"></strong>
+      <span data-str="rotateSub"></span>
+    </div>
+  </div>
+  <noscript><p class="noscript">כדי לשחק צריך להפעיל JavaScript בדפדפן.</p></noscript>
+</body>
+</html>

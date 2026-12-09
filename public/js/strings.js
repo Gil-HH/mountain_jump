@@ -42,13 +42,13 @@ export const STR = {
 
   // game over
   reasonFell: 'נפלת!',
-  reasonHusky: 'העירות את ההאסקי!',
-  yourBest: 'שיא:',
+  reasonHusky: 'הערתם את ההאסקי!',
+  yourBest: 'שיא אישי:',
   newBest: 'שיא חדש!',
   playAgain: 'שוב',
 
   // leaderboard
-  top10: 'שיאים',
+  top10: 'טבלת שיאים',
   loading: 'טוען…',
   boardError: 'לא הצלחנו לטעון',
   boardOffline: 'אין חיבור',

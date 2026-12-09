@@ -88,9 +88,9 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 - Title **"הפסקה"**; buttons **"המשך"** (resume) and **"תפריט"** (main menu).
 
 ### 3.5 Game-over screen
-- The title says what happened: **"נפלת!"** or **"העירות את ההאסקי!"**.
-- The final height, with a **"שיא חדש!"** badge when it's a new personal best; otherwise the personal best ("שיא: …").
-- **Top-10 leaderboard** under the heading **"שיאים"** (rank, nickname, score, no column headers), shared by all players via Cloud Firestore. The player's own row is highlighted. If the player isn't in the top 10, their best is shown below the list.
+- The title says what happened: **"נפלת!"** or **"הערתם את ההאסקי!"**.
+- The final height, with a **"שיא חדש!"** badge when it's a new personal best; otherwise the personal best ("שיא אישי: …").
+- **Top-10 leaderboard** under the heading **"טבלת שיאים"** (rank, nickname, score, no column headers), shared by all players via Cloud Firestore. The player's own row is highlighted. If the player isn't in the top 10, their best is shown below the list.
 - Short states: "טוען…", "עוד אין שיאים", "אין חיבור" / "לא הצלחנו לטעון" with **"נסה שוב"**.
 - Buttons, side by side: **"שוב"** (play again) and **"תפריט"**.
 

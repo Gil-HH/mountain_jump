@@ -3,12 +3,14 @@
 // no per-frame gradients or allocations: sprites and sky layers are pre-rendered.
 
 import { WORLD_W, UNITS_PER_METER, ZONES, ZONE_BLEND_METERS, MAX_DPR, PLATFORM, TIRAMISU, PLAYER, POOLS } from './config.js';
-import { buildSpriteCache, drawSprite, crackSplit } from './sprites.js';
+import { buildSpriteCache, drawSprite, crackSplit, groundSurface, backdrops } from './sprites.js';
 import { ROCK, CRACKED, HUSKY, GROUND, SUMMIT, VILLAGE, PARTICLE_DEBRIS } from './world.js';
 
 const DECOR_PARALLAX = 0.45;
 const HILLS_PARALLAX = 0.1;
 const STARS_PARALLAX = 0.04;
+const BACKDROP_WASH = 'rgba(16, 20, 40, 0.2)';
+const BACKDROP_OVERSCAN = 1.15; // the picture is 15% taller than the screen, so it can pan
 
 const ROCK_KEYS = ['rock0', 'rock1', 'rock2'];
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -79,8 +81,11 @@ export class Renderer {
       const zone = ZONES[zoneAt(meters)].id;
       let key, gap, alpha = 0.92, anywhere = false;
       const r = Math.random();
-      if (zone === 'valley') { key = r < 0.6 ? 'olive' : 'bush'; gap = 70 + Math.random() * 70; }
-      else if (zone === 'oak') { key = r < 0.5 ? 'oak' : r < 0.75 ? 'terrace' : 'bush'; gap = 70 + Math.random() * 70; }
+      if (backdrops[zone] && zone !== 'clouds' && zone !== 'night') {
+        // The painting already shows the slopes: only an occasional cloud drifts by.
+        key = 'cloud_small'; gap = 380 + Math.random() * 220; alpha = 0.4; anywhere = true;
+      } else if (zone === 'valley') { key = r < 0.6 ? 'olive' : 'bush'; gap = 70 + Math.random() * 70; }
+      else if (zone === 'oak') { key = r < 0.5 ? 'oak' : r < 0.75 && !backdrops.oak ? 'terrace' : 'bush'; gap = 70 + Math.random() * 70; }
       else if (zone === 'rocky') { key = r < 0.5 ? 'boulder' : r < 0.75 ? 'olive' : 'bush'; gap = 80 + Math.random() * 80; }
       else if (zone === 'clouds') { key = r < 0.5 ? 'cloud' : 'cloud_small'; gap = 90 + Math.random() * 80; alpha = 0.55; anywhere = true; }
       else { key = 'cloud_small'; gap = 220 + Math.random() * 120; alpha = 0.18; anywhere = true; }
@@ -113,38 +118,45 @@ export class Renderer {
     const cam = world.prevCamY + (world.camY - world.prevCamY) * alpha;
     const meters = Math.max(0, cam / UNITS_PER_METER);
 
-    // Sky: current zone, blended into the next one near the boundary.
+    // Scene: the current zone's painted background (or the drawn sky as a fallback),
+    // blended into the next zone's near the boundary.
     const zi = zoneAt(meters);
-    ctx.drawImage(this.skies[zi], 0, 0, WORLD_W, vh);
+    this.drawZone(zi, meters, vh);
     if (zi < ZONES.length - 1) {
       const t = smooth((meters - (ZONES[zi + 1].from - ZONE_BLEND_METERS)) / ZONE_BLEND_METERS);
       if (t > 0) {
         ctx.globalAlpha = t;
-        ctx.drawImage(this.skies[zi + 1], 0, 0, WORLD_W, vh);
+        this.drawZone(zi + 1, meters, vh);
         ctx.globalAlpha = 1;
       }
     }
 
-    // Stars and moon (night), sun (day → sunset).
-    const night = smooth((meters - 1500) / 600);
-    if (night > 0) {
-      ctx.globalAlpha = night;
-      const off = (cam * STARS_PARALLAX) % 360;
-      for (let y = -360 + off; y < vh; y += 360) drawSprite(ctx, c, 'stars', 0, y, 360, 360);
-      drawSprite(ctx, c, 'moon', 56, vh * 0.12, 48, 48);
-      ctx.globalAlpha = 1;
-    }
-    const sunAlpha = 1 - smooth((meters - 900) / 200);
-    if (sunAlpha > 0) {
-      const t = smooth(meters / 1000);
-      ctx.globalAlpha = sunAlpha;
-      drawSprite(ctx, c, 'sun', 250, vh * (0.06 + 0.55 * t), 80, 80);
-      ctx.globalAlpha = 1;
+    // A light dark wash over painted backgrounds so the pale rocks stand out.
+    if (backdrops[ZONES[zi].id]) {
+      ctx.fillStyle = BACKDROP_WASH;
+      ctx.fillRect(0, 0, WORLD_W, vh);
     }
 
-    // Distant Galilee hills (only near the start).
-    const hillsY = vh - 200 + Math.max(0, cam) * HILLS_PARALLAX + 40;
-    if (hillsY < vh) drawSprite(ctx, c, 'hills', 0, hillsY, 360, 200);
+    // Drawn extras, only when the current zone has no painted background.
+    if (!backdrops[ZONES[zi].id]) {
+      const night = smooth((meters - 1500) / 600);
+      if (night > 0) {
+        ctx.globalAlpha = night;
+        const off = (cam * STARS_PARALLAX) % 360;
+        for (let y = -360 + off; y < vh; y += 360) drawSprite(ctx, c, 'stars', 0, y, 360, 360);
+        drawSprite(ctx, c, 'moon', 56, vh * 0.12, 48, 48);
+        ctx.globalAlpha = 1;
+      }
+      const sunAlpha = 1 - smooth((meters - 900) / 200);
+      if (sunAlpha > 0) {
+        const t = smooth(meters / 1000);
+        ctx.globalAlpha = sunAlpha;
+        drawSprite(ctx, c, 'sun', 250, vh * (0.06 + 0.55 * t), 80, 80);
+        ctx.globalAlpha = 1;
+      }
+      const hillsY = vh - 200 + Math.max(0, cam) * HILLS_PARALLAX + 40;
+      if (hillsY < vh) drawSprite(ctx, c, 'hills', 0, hillsY, 360, 200);
+    }
 
     // Side scenery (trees, terraces, clouds) with parallax.
     this.spawnDecor(cam);
@@ -191,7 +203,14 @@ export class Renderer {
       if (sy > vh + 100 || sy < -80) continue;
       switch (p.type) {
         case GROUND:
-          drawSprite(ctx, c, 'ground', 0, sy - 3, 360, 90);
+          if (backdrops.valley) {
+            // Trees and rocks standing on the starting meadow, behind its flowers.
+            drawSprite(ctx, c, 'olive', -22, sy + 6 - 84, 90, 84);
+            drawSprite(ctx, c, 'bush', 58, sy + 6 - 34, 60, 34);
+            drawSprite(ctx, c, 'boulder', 232, sy + 6 - 36, 58, 36);
+            drawSprite(ctx, c, 'oak', 282, sy + 6 - 98, 96, 98);
+          }
+          drawSprite(ctx, c, 'ground', 0, sy - groundSurface() * 150, 360, 150);
           break;
         case SUMMIT:
         case VILLAGE:
@@ -248,6 +267,23 @@ export class Renderer {
     this.drawPlayer(pl, px, sy);
     if (px < PLAYER.w / 2) this.drawPlayer(pl, px + WORLD_W, sy);
     else if (px > WORLD_W - PLAYER.w / 2) this.drawPlayer(pl, px - WORLD_W, sy);
+  }
+
+  // A zone's painted background covers the screen and pans up through the picture as
+  // the player climbs through the zone; without one, the zone's drawn sky gradient.
+  drawZone(zi, meters, vh) {
+    const ctx = this.ctx;
+    const img = backdrops[ZONES[zi].id];
+    if (!img) {
+      ctx.drawImage(this.skies[zi], 0, 0, WORLD_W, vh);
+      return;
+    }
+    const from = ZONES[zi].from;
+    const span = zi < ZONES.length - 1 ? ZONES[zi + 1].from - from : 2000;
+    const t = Math.min(1, Math.max(0, (meters - from) / span));
+    const k = Math.max(WORLD_W / img.naturalWidth, (vh * BACKDROP_OVERSCAN) / img.naturalHeight);
+    const w = img.naturalWidth * k, h = img.naturalHeight * k;
+    ctx.drawImage(img, (WORLD_W - w) / 2, -(h - vh) * (1 - t), w, h);
   }
 
   drawPlayer(pl, x, feetY) {

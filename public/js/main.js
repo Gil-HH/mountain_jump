@@ -1,13 +1,13 @@
 // Boot + screen state machine: start → nickname → playing ⇄ paused → gameover.
 
-import { MAX_SCORE } from './config.js';
+import { MAX_SCORE, ZONES } from './config.js';
 import { World } from './world.js';
 import { GameLoop } from './loop.js';
 import { Renderer } from './renderer.js';
 import { Input } from './input.js';
 import { Sfx } from './audio.js';
 import { UI, validateNickname } from './ui.js';
-import { loadSpriteOverrides } from './sprites.js';
+import { loadSpriteOverrides, loadBackdrops } from './sprites.js';
 import { STR } from './strings.js';
 
 // ---- local storage (may be unavailable, e.g. some private modes) -------------------
@@ -367,6 +367,10 @@ function rebuildSprites() {
   resize();
   ui.paintIcons();
 }
+// Scene backgrounds: the first zone right away, the rest in the background.
+loadBackdrops(ZONES.map((z) => z.id), () => {
+  if (screen !== 'playing') renderStill();
+});
 loadSpriteOverrides().then((loaded) => {
   if (loaded) rebuildSprites(); // custom images were configured
 });

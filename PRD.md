@@ -155,7 +155,7 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 | 1000–2000 m | Clouds | Above the clouds, dusk |
 | 2000 m + | Night | Stars and moon, endless |
 
-Backgrounds blend smoothly between zones and use parallax layers.
+Each zone has a painted full-screen scene (`bg_valley`, `bg_oak`, `bg_rocky`, `bg_clouds`, `bg_night`). The scene covers the screen, pans slowly upward through the picture as the player climbs through the zone, and cross-fades into the next zone's scene. A light dark wash keeps the pale rocks readable on top of it. The starting meadow has olive and oak trees, a bush and a boulder standing on it; higher up, only faint clouds drift by in front of the painting. Without the scene images, the drawn sky gradients, sun, moon, stars and hills are the fallback.
 
 The two landmark ledges (800 m and the summit) are ordinary safe stepping stones for the fairness guarantee. Their buildings are drawn behind the rocks. The sign words are pure Hebrew from `strings.js`, pre-rendered right-to-left into the sprite cache.
 

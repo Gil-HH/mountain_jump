@@ -1,5 +1,5 @@
 import { STR } from './strings.js';
-import { ASSET_FILES, IMAGE_META } from '../assets/sprite-meta.js';
+import { ASSET_FILES, IMAGE_META, BACKDROP_FILES } from '../assets/sprite-meta.js';
 
 // Sprites: every game graphic is drawn in code once, then cached on an offscreen canvas
 // at the exact device-pixel scale. Each frame only calls drawImage (fast on mobile).
@@ -837,7 +837,7 @@ export const SPRITES = {
   glow: { w: 64, h: 64, draw: drawGlow },
   sparkle: { w: 12, h: 12, draw: drawSparkle },
   debris: { w: 10, h: 8, draw: drawDebris },
-  ground: { w: 360, h: 90, pad: 8, draw: drawGround },
+  ground: { w: 360, h: 150, pad: 8, draw: (c) => { c.translate(0, 57); drawGround(c); } }, // grass line at 60
   summit_rock: { w: 170, h: 30, draw: drawSummitRock },
   flag: { w: 36, h: 60, draw: drawFlag },
   olive: { w: 64, h: 60, draw: drawOlive },
@@ -862,6 +862,35 @@ const SIGN_TEXT = { village_sign: STR.signMosque, deli: STR.signDeli };
 
 // Where the cracked rock splits when it breaks (fraction of its width): along the
 // drawn crack of a generated image, or the crack of the built-in drawing.
+export function hasImage(key) {
+  return !!overrideImages[key];
+}
+
+// Where the ground's grass line is (fraction of the ground sprite's height).
+export function groundSurface() {
+  const m = overrideImages.ground && IMAGE_META.ground;
+  return m && m.surface ? m.surface : 60 / 150;
+}
+
+// Full-screen scene backgrounds, keyed by zone id. The first zone loads first,
+// the others after it, so the game starts fast. Missing ones fall back to the drawn sky.
+export const backdrops = {};
+export async function loadBackdrops(zoneIds, onEach) {
+  for (const id of zoneIds) {
+    const src = BACKDROP_FILES['bg_' + id];
+    if (!src) continue;
+    const img = new Image();
+    img.src = src;
+    try {
+      await img.decode();
+      backdrops[id] = img;
+      if (onEach) onEach(id);
+    } catch {
+      console.warn(`Background image not found or invalid: ${src}`);
+    }
+  }
+}
+
 export function crackSplit() {
   const m = overrideImages.rock_cracked && IMAGE_META.rock_cracked;
   return m && m.split ? m.split : 36 / 76;

@@ -155,6 +155,11 @@ Every sprite has a built-in drawing in code. You can replace any of them with ge
 | `mosque` | 120 × 116 | landmark at 800 m, no sign |
 | `village_sign` | 56 × 48 | blank green board; the game writes "כאוכאו" on it |
 | `deli` | 100 × 88 | blank red sign board; the game writes "טוטסי" on it |
+| `olive`, `oak`, `bush`, `boulder` | 64×60, 72×74, 46×26, 48×30 | stand on the starting meadow |
+| `cloud`, `cloud_small` | 140×56, 84×34 | drift by in front of the scenes |
+| `ground` | 360 × 150 | the starting meadow; fills the width, flowers above the grass line |
+
+**Scene backgrounds** are full pictures (no magenta), 9:16, one per height zone: `art-src/bg_valley`, `bg_oak`, `bg_rocky`, `bg_clouds`, `bg_night`. The tool only resizes them (900 px wide). The game crops them to fill any screen, pans each one as you climb, and cross-fades between zones. Only `bg_valley` is preloaded; the rest load in the background.
 
 Any key without an image keeps its built-in drawing; delete an image from `art-src/` and re-run the tool to go back. The sign words live in `public/js/strings.js` (`signMosque`, `signDeli`).
 

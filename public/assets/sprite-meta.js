@@ -14,7 +14,14 @@ export const ASSET_FILES = {
   "tiramisu": "assets/tiramisu.webp",
   "mosque": "assets/mosque.webp",
   "village_sign": "assets/village_sign.webp",
-  "deli": "assets/deli.webp"
+  "deli": "assets/deli.webp",
+  "olive": "assets/olive.webp",
+  "oak": "assets/oak.webp",
+  "bush": "assets/bush.webp",
+  "boulder": "assets/boulder.webp",
+  "cloud": "assets/cloud.webp",
+  "cloud_small": "assets/cloud_small.webp",
+  "ground": "assets/ground.webp"
 };
 
 export const IMAGE_META = {
@@ -39,5 +46,17 @@ export const IMAGE_META = {
       0.8275,
       0.3079
     ]
+  },
+  "ground": {
+    "surface": 0.13
   }
+};
+
+// BACKDROP_FILES: full-screen scene backgrounds per height zone (key bg_<zone id>).
+export const BACKDROP_FILES = {
+  "bg_valley": "assets/bg_valley.webp",
+  "bg_oak": "assets/bg_oak.webp",
+  "bg_rocky": "assets/bg_rocky.webp",
+  "bg_clouds": "assets/bg_clouds.webp",
+  "bg_night": "assets/bg_night.webp"
 };

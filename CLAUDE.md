@@ -63,6 +63,7 @@ Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Do
 - Original generated art lives in `art-src/<key>.(webp|png|jpg)`: one object on flat magenta `#FF00FF`, with blank sign boards.
 - `python3 tools/prepare_sprites.py` (Pillow + numpy) writes `public/assets/<key>.webp` and the generated `public/assets/sprite-meta.js` (`ASSET_FILES`, `IMAGE_META`: sign-board rectangles, crack split, husky back height). It also writes the preload links between the `sprite-preload` markers in `index.html`, and `icons/apple-touch-icon.png`. Never hand-edit those generated outputs: re-run the tool.
 - The sprite keys and boxes in `tools/prepare_sprites.py` must match `SPRITES` in `sprites.js`.
+- Scene backgrounds `art-src/bg_<zone id>.*` (9:16, opaque) become `public/assets/bg_<zone id>.webp` (`BACKDROP_FILES`). `loadBackdrops()` loads the first zone first, the rest after it. `renderer.drawZone()` draws the decoded image directly (one scaled drawImage per visible zone per frame: don't pre-render them to canvases, which would cost tens of MB on phones), then a constant dark wash for contrast. Keep the code-drawn sky as the fallback for any missing scene.
 - Sign text is never baked into images: `paintSprite()` draws `STR.signMosque` / `STR.signDeli` on the measured board.
 - If the husky's measured back height (printed by the tool) differs from `PLATFORM.huskyTop` by more than ~6 units, update `PLATFORM.huskyTop` so landing on the husky matches what players see.
 - `tools/` and `art-src/` are not part of the game: the game itself still has no build step.

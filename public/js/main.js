@@ -379,10 +379,10 @@ loadBackdrops(ZONES.map((z) => z.id), () => {
 loadSpriteOverrides().then((loaded) => {
   if (loaded) rebuildSprites(); // custom images were configured
 });
-// The mountain signs are drawn with the Rubik font into the sprite cache: redraw them
+// The mountain signs are drawn with the game font into the sprite cache: redraw them
 // once the font (with its Hebrew glyphs) has loaded.
 if (document.fonts && document.fonts.load) {
-  document.fonts.load('700 16px Rubik', STR.signMosque + STR.signDeli)
+  document.fonts.load('700 16px "Playpen Sans Hebrew"', STR.signMosque + STR.signDeli)
     .then((faces) => { if (faces.length) rebuildSprites(); })
     .catch(() => {});
 }

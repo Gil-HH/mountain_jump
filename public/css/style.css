@@ -3,7 +3,7 @@
    logical (RTL-aware) properties for text layout. */
 
 :root {
-  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font: 'Playpen Sans Hebrew', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --ink: #2b2230;
   --ink-soft: #5e5262;
   --red: #e8364b;

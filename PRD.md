@@ -173,7 +173,7 @@ The three landmark ledges (800 m, the summit and 1200 m) are ordinary safe stepp
 ## 5. Hebrew and RTL requirements
 
 - `<html lang="he" dir="rtl">`; the `<title>` is "המסע לפסגת הר שכניה".
-- Font: Rubik (Google Fonts, `display=swap`) with a system-font fallback (`system-ui, "Segoe UI", Arial, sans-serif`).
+- Font: Playpen Sans Hebrew for all text (Google Fonts, `display=swap`) with a system-font fallback (`system-ui, "Segoe UI", Arial, sans-serif`).
 - Nicknames may be Hebrew or English: `dir="auto"` on the input and on every place a nickname is shown (`<bdi dir="auto">`). Nicknames are always inserted with `textContent`, never `innerHTML`.
 - Numbers and scores are isolated with `<bdi>` and use tabular digits, so they stay readable in RTL.
 - CSS uses logical properties (`margin-inline-start`, `inset-inline-end`, …).

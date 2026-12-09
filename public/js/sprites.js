@@ -584,14 +584,14 @@ function drawStars(ctx) {
 
 // ── landmarks ──────────────────────────────────────────────────────────────────────
 // Sign text is pure Hebrew from strings.js, drawn right-to-left once into the sprite cache
-// (never per frame). main.js rebuilds the cache when the Rubik font has loaded.
+// (never per frame). main.js rebuilds the cache when the game font has loaded.
 function drawSignText(ctx, text, cx, cy, maxW, size, color) {
   ctx.save();
   ctx.direction = 'rtl';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = color;
-  const font = (px) => `700 ${px}px Rubik, "Segoe UI", Arial, sans-serif`;
+  const font = (px) => `700 ${px}px "Playpen Sans Hebrew", "Segoe UI", Arial, sans-serif`;
   let px = size;
   ctx.font = font(px);
   const w = ctx.measureText(text).width;

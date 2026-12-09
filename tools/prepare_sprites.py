@@ -111,6 +111,30 @@ def remove_specks(rgba):
     return rgba
 
 
+# Buildings often come with a thin ground line drawn wider than the building itself;
+# it would make the trimmed image wider and so shrink the building in the game.
+GROUND_LINE_KEYS = {'mosque', 'deli'}
+
+
+def strip_ground_line(rgba):
+    """Clears what sticks out sideways in the bottom 4% of the object (a ground line)."""
+    solid = rgba[..., 3] > 128
+    rows = np.nonzero(solid.any(axis=1))[0]
+    if len(rows) == 0:
+        return rgba
+    top, bottom = rows.min(), rows.max()
+    band = max(4, int((bottom - top) * 0.04))
+    ref = [np.nonzero(solid[y])[0] for y in range(bottom - 3 * band, bottom - band) if solid[y].any()]
+    if not ref:
+        return rgba
+    x0, x1 = min(r.min() for r in ref), max(r.max() for r in ref)
+    pad = max(2, rgba.shape[1] // 300)
+    out = rgba.copy()
+    out[bottom - band: bottom + 1, : max(0, x0 - pad), 3] = 0
+    out[bottom - band: bottom + 1, x1 + pad + 1:, 3] = 0
+    return out
+
+
 def trim(rgba):
     ys, xs = np.nonzero(rgba[..., 3] > 8)
     if len(xs) == 0:
@@ -238,7 +262,10 @@ def main():
         corners = np.concatenate([rgb[:8, :8].reshape(-1, 3), rgb[-8:, -8:].reshape(-1, 3)])
         if np.abs(corners.mean(axis=0) - MAGENTA).max() > 60:
             warnings.append(f'{key}: the background does not look magenta (corners ≈ {corners.mean(axis=0).round()})')
-        img = to_image(trim(remove_specks(key_out_magenta(rgb))))
+        rgba = remove_specks(key_out_magenta(rgb))
+        if key in GROUND_LINE_KEYS:
+            rgba = strip_ground_line(rgba)
+        img = to_image(trim(rgba))
         tw, th = bw * SCALE, bh * SCALE
         if mode == 'fill':
             distortion = (img.width / img.height) / (bw / bh) - 1

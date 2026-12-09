@@ -2,6 +2,42 @@
 // ASSET_FILES: sprite images found in art-src/ and processed into public/assets/.
 // IMAGE_META: measurements taken from those images (fractions of the image size,
 // husky "back" in world units above the sprite bottom).
-export const ASSET_FILES = {};
+export const ASSET_FILES = {
+  "strawberry": "assets/strawberry.webp",
+  "strawberry_hurt": "assets/strawberry_hurt.webp",
+  "rock0": "assets/rock0.webp",
+  "rock1": "assets/rock1.webp",
+  "rock2": "assets/rock2.webp",
+  "rock_cracked": "assets/rock_cracked.webp",
+  "husky_sleep": "assets/husky_sleep.webp",
+  "husky_awake": "assets/husky_awake.webp",
+  "tiramisu": "assets/tiramisu.webp",
+  "mosque": "assets/mosque.webp",
+  "village_sign": "assets/village_sign.webp",
+  "deli": "assets/deli.webp"
+};
 
-export const IMAGE_META = {};
+export const IMAGE_META = {
+  "rock_cracked": {
+    "split": 0.4474
+  },
+  "husky_sleep": {
+    "back": 31.5
+  },
+  "village_sign": {
+    "board": [
+      0.0446,
+      0.1005,
+      0.9554,
+      0.6402
+    ]
+  },
+  "deli": {
+    "board": [
+      0.1425,
+      0.173,
+      0.8275,
+      0.3079
+    ]
+  }
+};

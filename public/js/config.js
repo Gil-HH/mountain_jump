@@ -34,7 +34,7 @@ export const PLAYER = {
 export const PLATFORM = {
   w: 76,
   h: 24,
-  huskyTop: 20,          // a husky lies on its rock: landing line is this far above the rock top
+  huskyTop: 27,          // a husky lies on its rock: landing line is this far above the rock top (its back, measured by tools/prepare_sprites.py)
   summitW: 170,
   villageW: 170,
 };

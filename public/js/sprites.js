@@ -898,7 +898,7 @@ export function paintSprite(ctx, key) {
     if (board) {
       const [x0, y0, x1, y1] = board;
       drawSignText(ctx, SIGN_TEXT[key], x + ((x0 + x1) / 2) * w, y + ((y0 + y1) / 2) * h,
-        (x1 - x0) * w * 0.84, (y1 - y0) * h * 0.66, '#ffffff');
+        (x1 - x0) * w * 0.84, (y1 - y0) * h * 0.8, '#ffffff');
     }
   } else {
     ctx.save();

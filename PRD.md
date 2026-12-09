@@ -123,7 +123,7 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 
 ### 4.5 Level generation and difficulty
 - Endless, generated upward from a seeded random number generator, so it can be tested.
-- **Fairness guarantee:** the vertical gap between consecutive safe stepping stones (rocks or cracked rocks) is never more than 80% of the jump apex. Husky rocks are only ever *extra* platforms, never the only way up, and never two in a row.
+- **Fairness guarantee:** the vertical gap between consecutive safe stepping stones (rocks or cracked rocks) is never more than 80% of the jump apex. Husky rocks are only ever *extra* platforms (never the only way up), are never placed right above the previous safe rock (so bouncing in place is always safe), and never appear in two rows in a row.
 - Difficulty factor `d = clamp(height / 3000 m, 0, 1)`:
 
 | Parameter | Start (d = 0) | Hard (d = 1) |
@@ -131,7 +131,7 @@ All screens are DOM overlays on top of a single full-screen `<canvas>`. All text
 | Vertical gap between rocks | ~70 u | ~170 u (with jitter) |
 | Cracked rock chance | 5% | 35% |
 | Husky chance | 0% below 100 m, then 2% | 15% |
-| Tiramisu chance per row | 4% | 0.8% |
+| Tiramisu chance per row | 8% | 1.5% |
 
 ### 4.6 Scenery (Galilee hill)
 

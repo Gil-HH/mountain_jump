@@ -7,7 +7,8 @@
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {
-  getAuth, signInAnonymously, connectAuthEmulator,
+  initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence,
+  signInAnonymously, connectAuthEmulator,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
   getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, collection, query, orderBy, limit, getDocs,
@@ -46,7 +47,11 @@ export function initFirebase() {
   if (!isConfigured() && !emulator) throw new Error('firebase-not-configured');
   const config = isConfigured() ? firebaseConfig : { ...firebaseConfig, apiKey: 'demo-key', appId: 'demo-app' };
   const app = initializeApp(config);
-  auth = getAuth(app);
+  // initializeAuth (instead of getAuth) skips the popup/redirect helper iframe from
+  // apis.google.com: anonymous sign-in never needs it, so mobile players download less.
+  auth = initializeAuth(app, {
+    persistence: [indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence],
+  });
   db = getFirestore(app);
   if (emulator) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });

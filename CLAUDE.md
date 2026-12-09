@@ -1,0 +1,81 @@
+# CLAUDE.md — standing instructions
+
+Project: **המסע לפסגת הר שכניה**, an endless vertical jumper (Doodle Jump style) where a strawberry climbs a Galilee hill. It's a class assignment. `PRD.md` is the source of truth for scope and behaviour; read it before any non-trivial change and keep it up to date when behaviour changes.
+
+## Hard rules
+
+- **No build step.** Vanilla HTML/CSS/JS with native ES modules. No bundlers, frameworks, transpilers or npm runtime dependencies. Everything the browser loads lives in `public/`.
+- **Firebase JS SDK is pinned to 13.4.0**, loaded only from `https://www.gstatic.com/firebasejs/13.4.0/firebase-*.js`, and imported only in `public/js/firebase.js`. Don't upgrade it without asking.
+- **The whole UI is in Hebrew.** Every user-visible string lives in `public/js/strings.js`. Never hard-code UI text in other JS files. Static Hebrew text in `index.html` is allowed only where it duplicates a string from `strings.js` that `ui.js` sets at boot.
+- **No personal data** beyond a nickname. Auth is Firebase Anonymous Auth only.
+- The game must stay **fully playable offline**, or when Firebase fails or isn't configured.
+- Don't add boost platforms, device-tilt controls or landscape play (see PRD non-goals).
+
+## RTL / Hebrew rules
+
+- `<html lang="he" dir="rtl">`. Set direction on containers, not on individual strings.
+- Nicknames can be Hebrew or English: use `dir="auto"` on the nickname input and wrap every displayed nickname in `<bdi dir="auto">`. Insert nicknames and other user data with `textContent`, never `innerHTML`.
+- Wrap numbers and scores in `<bdi>`, and use `font-variant-numeric: tabular-nums`.
+- Use logical CSS properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`), never `left`/`right` for text layout.
+- Draw text with HTML, not on the canvas (canvas text doesn't handle RTL well).
+- Font: Rubik from Google Fonts with `display=swap`, falling back to `system-ui, "Segoe UI", Arial, sans-serif`.
+
+## Mobile requirements (apply to every change)
+
+1. Viewport meta: `width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content`. No pinch-zoom or double-tap zoom during play; block iOS `gesturestart`/`gesturechange`.
+2. No page scrolling, rubber-banding or pull-to-refresh: `touch-action: none` on the app, `overscroll-behavior: none` on `html`/`body`, `preventDefault` on `touchmove` (registered with `{ passive: false }`), and a fixed `body`. The only scrollable element is the leaderboard list (`touch-action: pan-y; overscroll-behavior: contain`).
+3. Full-screen layout with `100dvh` (`100vh` only as the line before it, as a fallback). Pad HUD and overlays with `env(safe-area-inset-*)` so nothing hides behind the notch, Dynamic Island or home bar.
+4. Frame-rate-independent physics: fixed 1/120 s steps with an accumulator in `loop.js`, and clamped frame time. Never put per-frame constants in game logic; everything scales with `dt`.
+5. Crisp canvas: backing store = CSS size × `min(devicePixelRatio, 2)`. Rebuild the sprite cache on resize.
+6. Steer with Pointer Events (`setPointerCapture`, handle `pointercancel`). Touch targets ≥ 48px. No hover-only UI. **Never use device tilt** (iOS needs a permission prompt).
+7. Inputs: `font-size` ≥ 16px (prevents iOS auto-zoom). The layout must not break when the on-screen keyboard opens: keep forms in the upper part of the screen and don't pin anything to the bottom on the nickname screen.
+8. Portrait only on phones: the rotate overlay shows (and the game pauses) for `(orientation: landscape) and (pointer: coarse) and (max-height: 540px)`.
+9. `visibilitychange` → hidden: pause the game and suspend audio. When the page is visible again, the player resumes from the pause overlay. Resuming resets the loop clock, so there's no dt spike. Clear input state (keys, pointers) on pause and on `blur`.
+10. Smooth 60 fps on mid-range Android:
+    - Never use `shadowBlur`, canvas `filter`, or new gradients/paths per frame.
+    - Pre-render sprites and background layers to offscreen canvases.
+    - Reuse pooled objects (platforms, tiramisus, particles). Don't allocate in the hot loop (no new arrays, objects or closures per frame).
+11. `user-select: none`, `-webkit-user-select: none`, `-webkit-touch-callout: none` and `-webkit-tap-highlight-color: transparent` everywhere except text inputs (iOS needs `user-select: text` on inputs to type). Prevent `contextmenu` on the game.
+
+## Architecture (`public/js/`)
+
+| File | Role |
+|---|---|
+| `main.js` | Boot, screen state machine (start → nickname → playing ⇄ paused → gameover), wiring |
+| `config.js` | All tunable constants: physics, difficulty curve, zones, pool sizes |
+| `strings.js` | All Hebrew UI strings |
+| `loop.js` | Fixed-timestep `requestAnimationFrame` loop with pause/resume |
+| `world.js` | **No DOM.** Seeded generator, pools, difficulty, collisions, camera, score |
+| `player.js` | **No DOM.** Strawberry physics, steering, wrap-around |
+| `sprites.js` | Procedural sprites + `SPRITE_FILES` image overrides → offscreen canvas cache |
+| `renderer.js` | Canvas sizing/DPR, background zones, parallax, drawing entities |
+| `input.js` | Pointer drag + keyboard (`event.code`, so it works with the Hebrew layout) |
+| `audio.js` | Web Audio synthesized SFX, mute (persisted), iOS unlock on first gesture |
+| `ui.js` | DOM screens, HUD, leaderboard rendering, overlays |
+| `firebase.js` | SDK init, anonymous auth, save best score, top-10 query, offline fallback |
+| `firebase-config.js` | The Firebase web config (public by design; not a secret) |
+
+`world.js` and `player.js` must stay DOM-free so they can be tested in Node.
+
+## Firestore data contract
+
+`scores/{uid}` = `{ nickname: string, score: int, updatedAt: serverTimestamp() }`, with exactly these keys.
+
+- `nickname`: 2–16 chars, `^[\p{L}\p{N} _.'-]{2,16}$`, no leading or trailing space.
+- `score`: an int from 0 to 1,000,000; it may never decrease.
+- `firestore.rules` enforces this: the owner writes only their own doc, reads are public, deletes are denied.
+- If you change the client's validation in `ui.js`/`firebase.js`, change `firestore.rules` to match, and vice versa.
+
+## Workflow
+
+- Run locally: `python3 -m http.server -d public 8080` (ES modules need http, not `file://`).
+- Deploy: `firebase deploy --only hosting,firestore:rules`.
+- Keep `README.md`, `PRD.md` and this file in sync with behaviour changes.
+- After any change, check that it:
+  - Works at 360×640 and 390×844 (portrait) and on desktop.
+  - Shows the rotate overlay in phone landscape.
+  - Doesn't scroll the page while dragging.
+  - Keeps the nickname screen usable with the keyboard open.
+  - Pauses on tab switch.
+  - Logs no console errors.
+  - Plays offline.

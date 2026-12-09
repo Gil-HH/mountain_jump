@@ -11,8 +11,8 @@ import {
   signInAnonymously, connectAuthEmulator,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
-  getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, collection, query, orderBy, limit, getDocs,
-  serverTimestamp,
+  getFirestore, connectFirestoreEmulator, doc, getDocFromServer, setDoc, collection, query, orderBy, limit,
+  getDocsFromServer, serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
@@ -80,7 +80,8 @@ async function getUser() {
 // Returns { nickname, score } for this player, or null if they have no score yet.
 export async function loadMyScore() {
   const user = await getUser();
-  const snap = await withTimeout(getDoc(doc(db, SCORES, user.uid)));
+  // FromServer: when offline, getDoc() would answer from the (empty) local cache.
+  const snap = await withTimeout(getDocFromServer(doc(db, SCORES, user.uid)));
   if (!snap.exists()) return null;
   const d = snap.data();
   return { nickname: String(d.nickname ?? ''), score: Number.isInteger(d.score) ? d.score : 0 };
@@ -100,7 +101,9 @@ export async function saveMyScore(nickname, score) {
 export async function loadTop10() {
   if (!db) throw new Error('firebase-not-initialized');
   const q = query(collection(db, SCORES), orderBy('score', 'desc'), limit(10));
-  const snap = await withTimeout(getDocs(q));
+  // FromServer: when offline, getDocs() would answer from the (empty) local cache and the
+  // board would wrongly say "no scores yet". This fails instead, so the UI shows an error.
+  const snap = await withTimeout(getDocsFromServer(q));
   return snap.docs.map((d) => {
     const data = d.data();
     return {

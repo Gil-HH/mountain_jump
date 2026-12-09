@@ -4,10 +4,10 @@
 // Access is controlled by firestore.rules. While apiKey is a placeholder the game runs offline.
 
 export const firebaseConfig = {
-  apiKey: 'PASTE_YOUR_API_KEY',
+  apiKey: 'AIzaSyD9Rtft1Geb-ow81vHawjbd1eum6sFKDKk',
   authDomain: 'mountain-jump-4bb5b.firebaseapp.com',
   projectId: 'mountain-jump-4bb5b',
   storageBucket: 'mountain-jump-4bb5b.firebasestorage.app',
-  messagingSenderId: 'PASTE_YOUR_SENDER_ID',
-  appId: 'PASTE_YOUR_APP_ID',
+  messagingSenderId: '340096562715',
+  appId: '1:340096562715:web:1aabb4e998cfd84a2d2abe',
 };
